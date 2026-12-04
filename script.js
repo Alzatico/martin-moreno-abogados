@@ -13,7 +13,7 @@
 const CONFIG = {
   N8N_WEBHOOK_URL:
     'https://script.google.com/macros/s/AKfycbzcjU-0vR-pgUfsE8i4d3R6jF3XS5pUPkPcB1h6hYEjg9xyHNffTcby9cs7Rui_2JGeww/exec',
-  WHATSAPP_NUMBER: '573142734514',
+  WHATSAPP_NUMBER: '573197136329',
   DEMO_DELAY_MS: 900,
 };
 
