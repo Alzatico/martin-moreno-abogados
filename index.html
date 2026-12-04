@@ -4,24 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Martín Moreno Abogados | Asesoría Jurídica Integral y Ágil en Colombia</title>
+  <title>Martín Moreno Abogados | Firma Jurídica en Bogotá y Colombia</title>
   <meta
     name="description"
-    content="Martín Moreno Abogados: asesoría jurídica integral, ágil y personalizada en Colombia. Agenda tu consulta legal en Derecho Civil, Laboral, Comercial y Administrativo sin largas esperas."
+    content="Martín Moreno Abogados: consultoría jurídica integral desde 2013 y más de 15 años de experiencia en Derecho Administrativo, Disciplinario, Penal, Penal Militar y de Familia en Bogotá y toda Colombia."
   />
   <meta name="theme-color" content="#0F172A" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Martín Moreno Abogados | Respaldo Jurídico Oportuno en Colombia" />
+  <meta property="og:title" content="Martín Moreno Abogados | Defensa Estratégica y Respaldo Jurídico" />
   <meta
     property="og:description"
-    content="Defensa legal efectiva y atención jurídica inmediata, presencial y virtual en toda Colombia. Agenda tu consulta hoy."
+    content="Especialistas en Derecho Administrativo, Disciplinario, Penal, Penal Militar y de Familia. Atención presencial en Bogotá y virtual en toda Colombia."
   />
   <meta property="og:url" content="https://martinmorenoabogados.digitalcard.lat" />
 
-  <!-- Favicon SVG -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="alternate icon" type="image/svg+xml" href="favicon.svg" />
 
   <!-- Google Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (clean sans-serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,32 +36,42 @@
 </head>
 <body>
   <!-- =========================================================================
-       1. NAVBAR FLOTANTE CON GLASSMORPHISM
+       1. NAVBAR FLOTANTE CON GLASSMORPHISM Y LOGO OFICIAL
        ========================================================================= -->
   <header class="navbar-wrapper" id="top">
     <nav class="navbar" aria-label="Navegación principal">
       <a href="#top" class="brand" aria-label="Martín Moreno Abogados - Inicio">
-        <!-- Logotipo minimalista SVG integrado: Monograma MM en marco arquitectónico -->
-        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="#0F172A" stroke="#C5A059" stroke-width="1.5"/>
-          <path d="M11 33V15L17.5 25L24 15V33" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24 33V15L30.5 25L37 15V33" stroke="#C5A059" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img
+          src="logo.png"
+          alt="Logotipo Martín Moreno Abogados"
+          class="brand-logo-img"
+          width="44"
+          height="44"
+        />
         <span class="brand-text">
-          <span class="brand-acronym">MM</span>
-          <span class="brand-divider" aria-hidden="true">|</span>
-          <span class="brand-name">Martín Moreno <span class="brand-sub">Abogados</span></span>
+          <span class="brand-name brand-name--upper">MARTÍN MORENO <span class="brand-sub">ABOGADOS</span></span>
         </span>
       </a>
 
       <ul class="nav-links" id="nav-links">
-        <li><a href="#solucion" class="nav-link">Nuestra Diferencia</a></li>
-        <li><a href="#areas" class="nav-link">Áreas de Práctica</a></li>
-        <li><a href="#proceso" class="nav-link">Cómo Funciona</a></li>
+        <li><a href="#conocenos" class="nav-link">Conócenos</a></li>
+        <li><a href="#areas" class="nav-link">Servicios</a></li>
+        <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
         <li><a href="#consulta" class="nav-link">Contacto</a></li>
       </ul>
 
       <div class="nav-actions">
+        <button
+          type="button"
+          class="btn btn-process-nav js-open-process-modal"
+          aria-label="Consultar el estado de mi proceso o estado de cuenta"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M9 3.5H5.5A1.5 1.5 0 0 0 4 5v10a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 16 15V9.5M12.5 3.5H16V7m-6 4h4m-4 3h2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Mi Proceso</span>
+        </button>
+
         <a href="#consulta" class="btn btn-primary btn-nav">
           <span>Agendar Consulta</span>
           <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -86,12 +97,16 @@
     <!-- Menú móvil desplegable -->
     <div class="mobile-menu" id="mobile-menu" hidden>
       <ul class="mobile-nav-list">
-        <li><a href="#solucion" class="mobile-nav-link">Nuestra Diferencia</a></li>
-        <li><a href="#areas" class="mobile-nav-link">Áreas de Práctica</a></li>
-        <li><a href="#proceso" class="mobile-nav-link">Cómo Funciona</a></li>
+        <li><a href="#conocenos" class="mobile-nav-link">Conócenos</a></li>
+        <li><a href="#areas" class="mobile-nav-link">Servicios Jurídicos</a></li>
+        <li><a href="#mi-proceso" class="mobile-nav-link">Consulta tu Proceso</a></li>
+        <li><a href="#ubicacion" class="mobile-nav-link">Nuestra Ubicación</a></li>
         <li><a href="#consulta" class="mobile-nav-link">Agendar Consulta</a></li>
       </ul>
-      <div class="mobile-menu-cta">
+      <div class="mobile-menu-cta mobile-menu-cta--stack">
+        <button type="button" class="btn btn-outline-dark btn-full js-open-process-modal">
+          Mi Proceso / Estado de Cuenta
+        </button>
         <a href="#consulta" class="btn btn-primary btn-full">Agendar Consulta Ahora</a>
       </div>
     </div>
@@ -102,7 +117,6 @@
          2. HERO SECTION DE ALTO IMPACTO
          ========================================================================= -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Fondo arquitectónico sutil con micro-animación -->
       <div class="hero-bg" aria-hidden="true">
         <div class="hero-grid"></div>
         <div class="hero-glow hero-glow--gold"></div>
@@ -118,15 +132,15 @@
         <div class="hero-content">
           <div class="hero-badge reveal">
             <span class="badge-dot" aria-hidden="true"></span>
-            <span>Asesoría Jurídica en Colombia · Atención Presencial y Virtual</span>
+            <span>Desde 2013 · Más de 15 años de experiencia · Bogotá y toda Colombia</span>
           </div>
 
           <h1 class="hero-title reveal" id="hero-title">
-            Defensa legal efectiva y respaldo jurídico <em>oportuno</em> cuando tu patrimonio o empresa lo exige.
+            Defensa legal efectiva y respaldo jurídico <em>oportuno</em> cuando tu tranquilidad lo exige.
           </h1>
 
           <p class="hero-subtitle reveal">
-            En <strong>Martín Moreno Abogados</strong> eliminamos las largas esperas y la incertidumbre. Recibe orientación jurídica clara, estrategia sólida y agendamiento inmediato con abogados especialistas sin trámites innecesarios.
+            En <strong>Martín Moreno Abogados</strong> colocamos nuestra trayectoria de más de 15 años al servicio de funcionarios públicos, miembros de la Policía Nacional, Fuerzas Militares y la comunidad en general, con atención ágil y representación sólida sin trámites innecesarios.
           </p>
 
           <div class="hero-ctas reveal">
@@ -137,7 +151,7 @@
               </svg>
             </a>
             <a
-              href="https://wa.me/573000000000?text=Hola%2C%20quisiera%20agendar%20una%20consulta%20legal%20con%20Mart%C3%ADn%20Moreno%20Abogados."
+              href="https://wa.me/573142734514?text=Hola%2C%20quisiera%20agendar%20una%20consulta%20legal%20con%20Mart%C3%ADn%20Moreno%20Abogados."
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-outline-light btn-lg js-whatsapp-link"
@@ -157,8 +171,8 @@
                 <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
               </svg>
               <div>
-                <strong>Respuesta Ágil</strong>
-                <span>Confirmación directa de cita</span>
+                <strong>+15 Años de Experiencia</strong>
+                <span>Firma consolidada desde 2013</span>
               </div>
             </div>
             <div class="metric-divider" aria-hidden="true"></div>
@@ -179,8 +193,8 @@
                 <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.75"/>
               </svg>
               <div>
-                <strong>Cobertura Nacional</strong>
-                <span>Presencial y virtual en Colombia</span>
+                <strong>Bogotá y Cobertura Nacional</strong>
+                <span>Nueva Alsacia · Atención presencial y virtual</span>
               </div>
             </div>
           </div>
@@ -189,7 +203,146 @@
     </section>
 
     <!-- =========================================================================
-         3. EL PROBLEMA VS. NUESTRA SOLUCIÓN LEGAL
+         3. SECCIÓN CONÓCENOS (RESPALDO INSTITUCIONAL)
+         ========================================================================= -->
+    <section class="section section-white about-section" id="conocenos" aria-labelledby="conocenos-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Respaldo Institucional</span>
+          <h2 class="section-title" id="conocenos-title">Conócenos</h2>
+          <p class="section-subtitle">
+            Experiencia, ética profesional y compromiso absoluto con la defensa técnica de tus derechos e intereses.
+          </p>
+        </div>
+
+        <div class="about-shell reveal">
+          <div class="about-tabs" role="tablist" aria-label="Pilares institucionales de Martín Moreno Abogados">
+            <button
+              type="button"
+              class="about-tab is-active"
+              role="tab"
+              id="tab-quienes"
+              aria-selected="true"
+              aria-controls="panel-quienes"
+              data-about-tab="quienes"
+            >
+              <span class="about-tab-num">01</span>
+              <span>Quiénes Somos</span>
+            </button>
+            <button
+              type="button"
+              class="about-tab"
+              role="tab"
+              id="tab-mision"
+              aria-selected="false"
+              aria-controls="panel-mision"
+              data-about-tab="mision"
+            >
+              <span class="about-tab-num">02</span>
+              <span>Misión</span>
+            </button>
+            <button
+              type="button"
+              class="about-tab"
+              role="tab"
+              id="tab-vision"
+              aria-selected="false"
+              aria-controls="panel-vision"
+              data-about-tab="vision"
+            >
+              <span class="about-tab-num">03</span>
+              <span>Visión</span>
+            </button>
+          </div>
+
+          <div class="about-panels">
+            <article
+              class="about-panel is-active"
+              role="tabpanel"
+              id="panel-quienes"
+              aria-labelledby="tab-quienes"
+            >
+              <div class="about-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M14 4.5 21.5 7.5v5.7c0 5.1-3.2 9.4-7.5 10.8-4.3-1.4-7.5-5.7-7.5-10.8V7.5L14 4.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                  <path d="m10.5 14 2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="about-panel-body">
+                <span class="about-panel-kicker">Trayectoria desde 2013</span>
+                <h3>Quiénes Somos</h3>
+                <p>
+                  Somos un selecto grupo de abogados que desde el año 2013 unimos nuestros conocimientos en las diferentes áreas del derecho para ponerlos al servicio de la comunidad, brindando un completo portafolio de servicios jurídicos con los más altos estándares de calidad y respaldo.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="about-panel"
+              role="tabpanel"
+              id="panel-mision"
+              aria-labelledby="tab-mision"
+              hidden
+            >
+              <div class="about-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <circle cx="14" cy="14" r="9.5" stroke="currentColor" stroke-width="1.75"/>
+                  <circle cx="14" cy="14" r="4.5" stroke="currentColor" stroke-width="1.75"/>
+                  <path d="M14 4.5V7M14 21v2.5M4.5 14H7M21 14h2.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="about-panel-body">
+                <span class="about-panel-kicker">Nuestro Propósito</span>
+                <h3>Misión</h3>
+                <p>
+                  Ofrecer consultoría jurídica integral colocando al servicio de funcionarios públicos, miembros de la Policía Nacional, Fuerzas Militares y de la comunidad en general nuestra experiencia de más de 15 años, garantizando tranquilidad y una representación sólida.
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="about-panel"
+              role="tabpanel"
+              id="panel-vision"
+              aria-labelledby="tab-vision"
+              hidden
+            >
+              <div class="about-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M3.5 14s3.8-6.5 10.5-6.5S24.5 14 24.5 14s-3.8 6.5-10.5 6.5S3.5 14 3.5 14Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                  <circle cx="14" cy="14" r="3" stroke="currentColor" stroke-width="1.75"/>
+                </svg>
+              </div>
+              <div class="about-panel-body">
+                <span class="about-panel-kicker">Proyección Nacional</span>
+                <h3>Visión</h3>
+                <p>
+                  Trabajar cada día bajo los más altos estándares de calidad y atención al cliente para consolidarnos a través de nuestros resultados como una de las mejores firmas de abogados de Colombia.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="about-highlights">
+            <div class="about-highlight-item">
+              <strong>2013</strong>
+              <span>Año de fundación de la firma</span>
+            </div>
+            <div class="about-highlight-item">
+              <strong>+15 años</strong>
+              <span>De experiencia jurídica sólida</span>
+            </div>
+            <div class="about-highlight-item">
+              <strong>FF.MM., Policía y Civil</strong>
+              <span>Representación integral y oportuna</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. EL PROBLEMA VS. NUESTRA SOLUCIÓN LEGAL
          ========================================================================= -->
     <section class="section section-light" id="solucion" aria-labelledby="solucion-title">
       <div class="container">
@@ -202,7 +355,6 @@
         </div>
 
         <div class="comparison-grid">
-          <!-- Tarjeta: El Problema -->
           <article class="comparison-card comparison-card--problem reveal">
             <div class="comparison-header">
               <span class="comparison-tag comparison-tag--muted">Modelo Tradicional</span>
@@ -240,7 +392,7 @@
                 </span>
                 <div>
                   <strong>Trámites innecesarios y lenguaje críptico</strong>
-                  <p>Explicaciones técnicas difíciles de traducir en decisiones prácticas para ti o tu empresa.</p>
+                  <p>Explicaciones técnicas difíciles de traducir en decisiones prácticas para ti o tu familia.</p>
                 </div>
               </li>
               <li>
@@ -257,7 +409,6 @@
             </ul>
           </article>
 
-          <!-- Tarjeta: Nuestra Solución -->
           <article class="comparison-card comparison-card--solution reveal">
             <div class="comparison-header">
               <span class="comparison-tag comparison-tag--gold">Estándar Martín Moreno</span>
@@ -284,7 +435,7 @@
                 </span>
                 <div>
                   <strong>Estrategia clara desde la primera sesión</strong>
-                  <p>Evaluamos la viabilidad, riesgos y ruta de acción jurídica en términos ejecutivos y comprensibles.</p>
+                  <p>Evaluamos la viabilidad, riesgos y ruta de acción jurídica en términos comprensibles.</p>
                 </div>
               </li>
               <li>
@@ -295,7 +446,7 @@
                 </span>
                 <div>
                   <strong>Acompañamiento cercano y transparente</strong>
-                  <p>Comunicación continua sobre avances, términos legales y alcance de la representación.</p>
+                  <p>Consulta directa de actuaciones procesales, estado de cuenta y Paz y Salvo para clientes.</p>
                 </div>
               </li>
               <li>
@@ -305,8 +456,8 @@
                   </svg>
                 </span>
                 <div>
-                  <strong>Cobertura presencial y virtual en Colombia</strong>
-                  <p>Atendemos personas naturales y empresas en todo el país con flexibilidad total de canal.</p>
+                  <strong>Sede en Bogotá y atención virtual nacional</strong>
+                  <p>Te atendemos en Nueva Alsacia, Bogotá D.C. o por videollamada en cualquier ciudad del país.</p>
                 </div>
               </li>
             </ul>
@@ -316,197 +467,147 @@
     </section>
 
     <!-- =========================================================================
-         4. ÁREAS DE PRÁCTICA / SERVICIOS JURÍDICOS
+         5. SERVICIOS JURÍDICOS (5 ESPECIALIDADES EXACTAS)
          ========================================================================= -->
     <section class="section section-white" id="areas" aria-labelledby="areas-title">
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow">Especialidades Jurídicas</span>
-          <h2 class="section-title" id="areas-title">Áreas de Práctica</h2>
+          <h2 class="section-title" id="areas-title">Servicios Jurídicos</h2>
           <p class="section-subtitle">
-            Soluciones legales integrales adaptadas a las necesidades de personas, directivos y empresas en Colombia.
+            Acompañamiento jurídico riguroso y personalizado en Derecho Administrativo, Disciplinario, Penal, Penal Militar y de Familia, con una defensa estratégica en cada instancia de tu proceso.
           </p>
         </div>
 
-        <div class="practice-grid">
-          <!-- Área 1: Derecho Civil y de Familia -->
+        <div class="practice-grid practice-grid--five">
+          <!-- Especialidad 1: DERECHO ADMINISTRATIVO -->
           <article class="practice-card reveal">
-            <div class="practice-icon" aria-hidden="true">
+            <div class="practice-icon practice-icon--gold" aria-hidden="true">
               <svg viewBox="0 0 28 28" fill="none">
-                <path d="M7 4.5h9.5L21 9v14.5a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 23.5v-17.5A1.5 1.5 0 0 1 7 4.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
-                <path d="M16.5 4.5V9H21M9.5 13.5h8M9.5 17.5h8M9.5 21h4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                <path d="M4 10.5 14 4.5l10 6H4ZM5.5 23.5h17M7.5 10.5v10M11.8 10.5v10M16.2 10.5v10M20.5 10.5v10M4.5 20.5h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <h3 class="practice-title">Derecho Civil y de Familia</h3>
+            <h3 class="practice-title">DERECHO ADMINISTRATIVO</h3>
             <p class="practice-desc">
-              Divorcios, sucesiones y herencias, fijación o exoneración de cuota alimentaria, compraventa de inmuebles, arrendamientos y responsabilidad civil.
+              Trámites, procesos y controversias frente a entidades públicas (Acciones de nulidad, reparación directa, tutelas y contratación estatal).
             </p>
-            <ul class="practice-tags">
-              <li>Divorcios y sucesiones</li>
-              <li>Cuota alimentaria</li>
-              <li>Inmuebles y contratos civiles</li>
-            </ul>
-            <a
-              href="#consulta"
-              class="practice-link js-select-service"
-              data-service="Derecho Civil y de Familia (Divorcios, Sucesiones, Bienes)"
+            <button
+              type="button"
+              class="practice-link js-open-service-modal"
+              data-service="Derecho Administrativo"
             >
-              <span>Consultar sobre esta área</span>
+              <span>Ver detalles del servicio</span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </a>
+            </button>
           </article>
 
-          <!-- Área 2: Derecho Laboral y Seguridad Social -->
+          <!-- Especialidad 2: DERECHO DISCIPLINARIO -->
           <article class="practice-card reveal">
-            <div class="practice-icon" aria-hidden="true">
+            <div class="practice-icon practice-icon--gold" aria-hidden="true">
               <svg viewBox="0 0 28 28" fill="none">
-                <path d="M9.5 7.5V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v1.5M4.5 9.5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-11Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
-                <path d="M4.5 13.5h19M12.5 13.5v2.5h3v-2.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 4.5h12a1.5 1.5 0 0 1 1.5 1.5v16A1.5 1.5 0 0 1 20 23.5H8A1.5 1.5 0 0 1 6.5 22V6A1.5 1.5 0 0 1 8 4.5Z" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M10.5 10h7M10.5 14h7M10.5 18h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="19.5" cy="19.5" r="4" fill="#0F172A" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m18 19.5 1.1 1.1 2-2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <h3 class="practice-title">Derecho Laboral y Seguridad Social</h3>
+            <h3 class="practice-title">DERECHO DISCIPLINARIO</h3>
             <p class="practice-desc">
-              Despidos sin justa causa, liquidación de prestaciones sociales, demandas laborales, pensiones, incapacidades y asesoría a empleadores.
+              Defensa en procesos disciplinarios ante entes de control, función pública, Policía Nacional y Fuerzas Militares desde la indagación preliminar.
             </p>
-            <ul class="practice-tags">
-              <li>Despidos y liquidaciones</li>
-              <li>Pensiones e incapacidades</li>
-              <li>Asesoría a empleadores</li>
-            </ul>
-            <a
-              href="#consulta"
-              class="practice-link js-select-service"
-              data-service="Derecho Laboral y Seguridad Social (Despidos, Liquidaciones, Pensiones)"
+            <button
+              type="button"
+              class="practice-link js-open-service-modal"
+              data-service="Derecho Disciplinario"
             >
-              <span>Consultar sobre esta área</span>
+              <span>Ver detalles del servicio</span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </a>
+            </button>
           </article>
 
-          <!-- Área 3: Derecho Comercial y Empresarial -->
+          <!-- Especialidad 3: DERECHO PENAL -->
           <article class="practice-card reveal">
-            <div class="practice-icon" aria-hidden="true">
+            <div class="practice-icon practice-icon--gold" aria-hidden="true">
               <svg viewBox="0 0 28 28" fill="none">
-                <path d="M4.5 23.5h19M6.5 23.5V7.5a1.5 1.5 0 0 1 1.5-1.5h7a1.5 1.5 0 0 1 1.5 1.5v16M16.5 11.5h4a1.5 1.5 0 0 1 1.5 1.5v10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M9.5 10h4M9.5 14h4M9.5 18h4M18.5 15.5h1.5M18.5 19h1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                <path d="M14 4.5V23.5M7 9.5H21M7 9.5l-2.5 5.8a2.7 2.7 0 0 0 5 0L7 9.5Zm14 0-2.5 5.8a2.7 2.7 0 0 0 5 0L21 9.5ZM9.5 23.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <h3 class="practice-title">Derecho Comercial y Empresarial</h3>
+            <h3 class="practice-title">DERECHO PENAL</h3>
             <p class="practice-desc">
-              Constitución de sociedades (S.A.S.), redacción y revisión de contratos mercantiles, cobro jurídico de cartera, títulos valores y trámites ante Cámara de Comercio.
+              Defensa técnica y representación en procesos penales en todas sus etapas, garantizando verdad, justicia y reparación.
             </p>
-            <ul class="practice-tags">
-              <li>Sociedades S.A.S. y Cámara de Comercio</li>
-              <li>Contratos mercantiles</li>
-              <li>Cobro de cartera y títulos valores</li>
-            </ul>
-            <a
-              href="#consulta"
-              class="practice-link js-select-service"
-              data-service="Derecho Comercial y Empresarial (Contratos, S.A.S., Cobro de Cartera)"
+            <button
+              type="button"
+              class="practice-link js-open-service-modal"
+              data-service="Derecho Penal"
             >
-              <span>Consultar sobre esta área</span>
+              <span>Ver detalles del servicio</span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </a>
+            </button>
           </article>
 
-          <!-- Área 4: Derecho Penal -->
+          <!-- Especialidad 4: DERECHO PENAL MILITAR -->
           <article class="practice-card reveal">
-            <div class="practice-icon" aria-hidden="true">
+            <div class="practice-icon practice-icon--gold" aria-hidden="true">
               <svg viewBox="0 0 28 28" fill="none">
-                <path d="M14 4.5 21.5 7.5v5.7c0 5.1-3.2 9.4-7.5 10.8-4.3-1.4-7.5-5.7-7.5-10.8V7.5L14 4.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
-                <path d="M14 9.5v8M10.5 12h7M10.5 12l-1.5 3.5a1.6 1.6 0 0 0 3 0L10.5 12Zm7 0-1.5 3.5a1.6 1.6 0 0 0 3 0L17.5 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 4.5 21.5 7.5v5.7c0 5.1-3.2 9.4-7.5 10.8-4.3-1.4-7.5-5.7-7.5-10.8V7.5L14 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="m14 9.2 1.25 2.55 2.8.4-2.02 1.98.48 2.8L14 15.6l-2.51 1.33.48-2.8-2.02-1.98 2.8-.4L14 9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
               </svg>
             </div>
-            <h3 class="practice-title">Derecho Penal</h3>
+            <h3 class="practice-title">DERECHO PENAL MILITAR</h3>
             <p class="practice-desc">
-              Defensa y representación en procesos penales, denuncias, audiencias ante Fiscalía y Juzgados Penales, y delitos contra el patrimonio o la integridad.
+              Asesoría y defensa especializada ante la justicia penal militar por actos del servicio para miembros de las FF.MM. y Policía Nacional.
             </p>
-            <ul class="practice-tags">
-              <li>Defensa penal y representación</li>
-              <li>Denuncias ante Fiscalía</li>
-              <li>Audiencias y juzgados penales</li>
-            </ul>
-            <a
-              href="#consulta"
-              class="practice-link js-select-service"
-              data-service="Derecho Penal (Defensa Penal, Denuncias, Audiencias)"
+            <button
+              type="button"
+              class="practice-link js-open-service-modal"
+              data-service="Derecho Penal Militar"
             >
-              <span>Consultar sobre esta área</span>
+              <span>Ver detalles del servicio</span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </a>
+            </button>
           </article>
 
-          <!-- Área 5: Derecho Administrativo y Constitucional -->
+          <!-- Especialidad 5: DERECHO DE FAMILIA -->
           <article class="practice-card reveal">
-            <div class="practice-icon" aria-hidden="true">
+            <div class="practice-icon practice-icon--gold" aria-hidden="true">
               <svg viewBox="0 0 28 28" fill="none">
-                <path d="M4 10.5 14 4.5l10 6H4ZM5.5 23.5h17M7.5 10.5v10M11.8 10.5v10M16.2 10.5v10M20.5 10.5v10M4.5 20.5h19" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4.5 12.5 14 5l9.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 11v11.5h14V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="11.5" cy="15.5" r="1.5" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="16.5" cy="15.5" r="1.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M9.5 22.5v-2a2 2 0 0 1 4 0v2m1 0v-2a2 2 0 0 1 4 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
               </svg>
             </div>
-            <h3 class="practice-title">Derecho Administrativo y Constitucional</h3>
+            <h3 class="practice-title">DERECHO DE FAMILIA</h3>
             <p class="practice-desc">
-              Acciones de tutela, derechos de petición, reclamaciones y demandas contra entidades del Estado, sanciones administrativas y licitaciones.
+              Divorcios, custodia de hijos, fijación de alimentos, sucesiones, unión marital de hecho y procesos de familia.
             </p>
-            <ul class="practice-tags">
-              <li>Tutelas y derechos de petición</li>
-              <li>Demandas contra el Estado</li>
-              <li>Sanciones y licitaciones</li>
-            </ul>
-            <a
-              href="#consulta"
-              class="practice-link js-select-service"
-              data-service="Derecho Administrativo y Constitucional (Tutelas, Derechos de Petición, Estado)"
+            <button
+              type="button"
+              class="practice-link js-open-service-modal"
+              data-service="Derecho de Familia"
             >
-              <span>Consultar sobre esta área</span>
+              <span>Ver detalles del servicio</span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-            </a>
-          </article>
-
-          <!-- Área 6: Derecho Tributario e Insolvencia -->
-          <article class="practice-card reveal">
-            <div class="practice-icon" aria-hidden="true">
-              <svg viewBox="0 0 28 28" fill="none">
-                <rect x="5" y="4.5" width="18" height="19" rx="2" stroke="currentColor" stroke-width="1.75"/>
-                <path d="M9 10h10M9 14.5h4.5M9 18.5h5.5M17.5 15.5l1.5 1.5 3-3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3 class="practice-title">Derecho Tributario e Insolvencia</h3>
-            <p class="practice-desc">
-              Reclamaciones ante la DIAN, planeación fiscal, insolvencia económica de persona natural no comerciante y reorganización empresarial.
-            </p>
-            <ul class="practice-tags">
-              <li>Reclamaciones ante la DIAN</li>
-              <li>Insolvencia persona natural</li>
-              <li>Reorganización empresarial</li>
-            </ul>
-            <a
-              href="#consulta"
-              class="practice-link js-select-service"
-              data-service="Derecho Tributario e Insolvencia (DIAN, Deudas, Reorganización)"
-            >
-              <span>Consultar sobre esta área</span>
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+            </button>
           </article>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         5. CÓMO FUNCIONA NUESTRA ATENCIÓN (3 PASOS)
+         6. CÓMO FUNCIONA NUESTRA ATENCIÓN (3 PASOS)
          ========================================================================= -->
     <section class="section section-navy" id="proceso" aria-labelledby="proceso-title">
       <div class="container">
@@ -531,7 +632,7 @@
             </div>
             <h3>Cuéntanos tu caso</h3>
             <p>
-              Completa el formulario web o escríbenos directamente por WhatsApp indicando el área legal y los hechos principales de tu situación.
+              Completa el formulario web o escríbenos directamente por WhatsApp indicando el área legal de tu caso.
             </p>
           </article>
 
@@ -547,7 +648,7 @@
             </div>
             <h3>Confirmación y agendamiento inmediato</h3>
             <p>
-              Nuestro sistema procesa tu solicitud al instante y coordinamos tu cita presencial o virtual con un abogado especialista en tu caso.
+              Nuestro sistema procesa tu solicitud al instante y coordinamos tu cita presencial en Bogotá o virtual en toda Colombia.
             </p>
           </article>
 
@@ -563,7 +664,7 @@
             </div>
             <h3>Estrategia jurídica clara y acompañamiento</h3>
             <p>
-              Recibes un diagnóstico objetivo, alternativas de solución y representación legal personalizada en cada etapa del proceso.
+              Recibes un diagnóstico objetivo, alternativas de defensa y representación legal personalizada en cada etapa.
             </p>
           </article>
         </div>
@@ -571,17 +672,66 @@
     </section>
 
     <!-- =========================================================================
-         6. FORMULARIO DE AGENDAMIENTO / CONSULTA LEGAL
+         7. CONSULTA TU PROCESO Y ESTADO DE CUENTA (PORTAL DE CLIENTES)
+         ========================================================================= -->
+    <section class="section section-white portal-section" id="mi-proceso" aria-labelledby="mi-proceso-title">
+      <div class="container">
+        <div class="portal-banner reveal">
+          <div class="portal-banner-content">
+            <span class="eyebrow eyebrow--gold">Atención a Clientes Actuales</span>
+            <h2 class="section-title portal-title" id="mi-proceso-title">
+              Consulta tu Proceso y Estado de Cuenta
+            </h2>
+            <p class="portal-desc">
+              Si ya eres cliente de <strong>Martín Moreno Abogados</strong>, solicita de forma ágil el estado actualizado de tu radicado, reporte de actuaciones procesales, detalle de abonos o la expedición de tu Paz y Salvo.
+            </p>
+
+            <div class="portal-options-preview" aria-label="Trámites disponibles para clientes">
+              <span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Estado de mi proceso / Actuaciones
+              </span>
+              <span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Mi estado de cuenta / Abonos
+              </span>
+              <span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Descargar Paz y Salvo
+              </span>
+            </div>
+          </div>
+
+          <div class="portal-banner-action">
+            <button type="button" class="btn btn-gold btn-lg js-open-process-modal" id="open-process-btn">
+              <svg viewBox="0 0 24 24" fill="none" class="icon-wa" aria-hidden="true">
+                <path d="M9 4.5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V11M14.5 4.5H20V10M10 14l9.5-9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Consultar mi Proceso</span>
+            </button>
+            <p class="portal-hint">Respuesta directa vía WhatsApp oficial de la firma</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. FORMULARIO DE ASESORÍA LEGAL
          ========================================================================= -->
     <section class="section section-light" id="consulta" aria-labelledby="consulta-title">
       <div class="container">
         <div class="consultation-layout">
-          <!-- Columna izquierda: información ejecutiva y confianza -->
           <div class="consultation-info reveal">
             <span class="eyebrow">Agendamiento Directo</span>
-            <h2 class="section-title" id="consulta-title">Agenda tu Consulta Legal</h2>
+            <h2 class="section-title" id="consulta-title">Agenda tu Asesoría Legal</h2>
             <p class="consultation-lead">
-              Describe brevemente tu requerimiento jurídico. Nuestro equipo analizará tu solicitud y confirmará el horario de tu consulta de forma rápida y confidencial.
+              Selecciona tu área jurídica y déjanos tus datos. Nuestro equipo analizará tu solicitud y confirmará tu consulta presencial o virtual en breve.
             </p>
 
             <div class="trust-box">
@@ -593,8 +743,39 @@
                   </svg>
                 </span>
                 <div>
-                  <strong>Cobertura en toda Colombia</strong>
-                  <span>Consultas presenciales y videollamadas ejecutivas a nivel nacional.</span>
+                  <strong>Sede Principal en Bogotá D.C.</strong>
+                  <span>Calle 12 A No 71 B 40 - Nueva Alsacia, Bogotá D.C.</span>
+                </div>
+              </div>
+
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 4.5h4l2 5-2.5 1.5a11 11 0 0 0 4.5 4.5L14.5 13l5 2v4a2 2 0 0 1-2 2A15.5 15.5 0 0 1 3 6.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Líneas Directas de Atención</strong>
+                  <span>
+                    Móvil / WhatsApp:
+                    <a href="tel:+573142734514" class="contact-inline-link">314 273 4514</a>
+                    <br />
+                    Teléfono fijo:
+                    <a href="tel:+576014756716" class="contact-inline-link">(601) 475 6716</a>
+                  </span>
+                </div>
+              </div>
+
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.75"/>
+                    <path d="m4.5 7 7.5 5.5L19.5 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Correo Electrónico Institucional</strong>
+                  <a href="mailto:oemabogados@hotmail.com" class="portal-link">oemabogados@hotmail.com</a>
                 </div>
               </div>
 
@@ -610,25 +791,6 @@
                   <span>Tratamiento seguro de tus datos conforme a la Ley 1581 de 2012.</span>
                 </div>
               </div>
-
-              <div class="trust-item">
-                <span class="trust-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.536 3.536 0 1 0-5-5l-1.5 1.5M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.536 3.536 0 1 0 5 5l1.5-1.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-                  </svg>
-                </span>
-                <div>
-                  <strong>Portal Oficial de la Firma</strong>
-                  <a
-                    href="https://martinmorenoabogados.digitalcard.lat"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="portal-link"
-                  >
-                    martinmorenoabogados.digitalcard.lat
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -636,8 +798,8 @@
           <div class="form-card reveal">
             <form id="consultation-form" novalidate>
               <div class="form-header">
-                <h3>Solicitud de Consulta Jurídica</h3>
-                <p>Todos los campos marcados con <span class="required-mark">*</span> son obligatorios.</p>
+                <h3>Solicitud de Asesoría Legal</h3>
+                <p>Los campos marcados con <span class="required-mark">*</span> son obligatorios.</p>
               </div>
 
               <div class="form-grid">
@@ -658,20 +820,32 @@
                   <span class="field-error" id="error-nombre" role="alert" aria-live="polite"></span>
                 </div>
 
-                <!-- Campo: telefono -->
+                <!-- Campo: telefono con prefijo +57 -->
                 <div class="form-group">
                   <label for="telefono" class="form-label">
                     Teléfono / WhatsApp <span class="required-mark" aria-hidden="true">*</span>
                   </label>
-                  <input
-                    type="tel"
-                    id="telefono"
-                    name="telefono"
-                    class="form-control"
-                    placeholder="Ej. +57 310 555 0199"
-                    autocomplete="tel"
-                    required
-                  />
+                  <div class="phone-input-group" id="phone-input-group">
+                    <span class="phone-prefix" aria-label="Indicativo Colombia +57">
+                      <svg class="flag-co" viewBox="0 0 24 16" aria-hidden="true">
+                        <rect width="24" height="8" y="0" fill="#FCD116"/>
+                        <rect width="24" height="4" y="8" fill="#003893"/>
+                        <rect width="24" height="4" y="12" fill="#CE1126"/>
+                      </svg>
+                      <span>+57</span>
+                    </span>
+                    <input
+                      type="tel"
+                      id="telefono"
+                      name="telefono"
+                      class="form-control phone-control"
+                      inputmode="numeric"
+                      maxlength="14"
+                      placeholder="314 273 4514"
+                      autocomplete="tel-national"
+                      required
+                    />
+                  </div>
                   <span class="field-error" id="error-telefono" role="alert" aria-live="polite"></span>
                 </div>
 
@@ -685,7 +859,7 @@
                     id="email"
                     name="email"
                     class="form-control"
-                    placeholder="nombre@empresa.com"
+                    placeholder="nombre@correo.com"
                     autocomplete="email"
                     required
                   />
@@ -700,13 +874,12 @@
                   <div class="select-wrapper">
                     <select id="servicio" name="servicio" class="form-control form-select" required>
                       <option value="" disabled selected>Selecciona el área de tu caso...</option>
-                      <option value="Derecho Civil y de Familia (Divorcios, Sucesiones, Bienes)">Derecho Civil y de Familia (Divorcios, Sucesiones, Bienes)</option>
-                      <option value="Derecho Laboral y Seguridad Social (Despidos, Liquidaciones, Pensiones)">Derecho Laboral y Seguridad Social (Despidos, Liquidaciones, Pensiones)</option>
-                      <option value="Derecho Comercial y Empresarial (Contratos, S.A.S., Cobro de Cartera)">Derecho Comercial y Empresarial (Contratos, S.A.S., Cobro de Cartera)</option>
-                      <option value="Derecho Penal (Defensa Penal, Denuncias, Audiencias)">Derecho Penal (Defensa Penal, Denuncias, Audiencias)</option>
-                      <option value="Derecho Administrativo y Constitucional (Tutelas, Derechos de Petición, Estado)">Derecho Administrativo y Constitucional (Tutelas, Derechos de Petición, Estado)</option>
-                      <option value="Derecho Tributario e Insolvencia (DIAN, Deudas, Reorganización)">Derecho Tributario e Insolvencia (DIAN, Deudas, Reorganización)</option>
-                      <option value="Otro asunto legal / Consulta general">Otro asunto legal / Consulta general</option>
+                      <option value="Derecho Administrativo">Derecho Administrativo</option>
+                      <option value="Derecho Disciplinario">Derecho Disciplinario</option>
+                      <option value="Derecho Penal">Derecho Penal</option>
+                      <option value="Derecho Penal Militar">Derecho Penal Militar</option>
+                      <option value="Derecho de Familia">Derecho de Familia</option>
+                      <option value="Otro">Otro</option>
                     </select>
                     <svg class="select-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                       <path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
@@ -715,18 +888,32 @@
                   <span class="field-error" id="error-servicio" role="alert" aria-live="polite"></span>
                 </div>
 
-                <!-- Campo: mensaje -->
+                <!-- Campo condicional: otro_servicio (opcional, visible solo al elegir "Otro") -->
+                <div class="form-group form-group--full smooth-field" id="otro-servicio-group" hidden>
+                  <label for="otro_servicio" class="form-label">
+                    ¿Cuál otro asunto legal necesitas resolver? (Opcional)
+                  </label>
+                  <input
+                    type="text"
+                    id="otro_servicio"
+                    name="otro_servicio"
+                    class="form-control"
+                    placeholder="Ej. Derecho laboral, civil, contrato, sucesión..."
+                  />
+                  <span class="field-error" id="error-otro_servicio" role="alert" aria-live="polite"></span>
+                </div>
+
+                <!-- Campo: mensaje (Opcional) -->
                 <div class="form-group form-group--full">
                   <label for="mensaje" class="form-label">
-                    Breve descripción del caso <span class="required-mark" aria-hidden="true">*</span>
+                    Breve descripción del caso (Opcional)
                   </label>
                   <textarea
                     id="mensaje"
                     name="mensaje"
                     class="form-control form-textarea"
                     rows="4"
-                    placeholder="Cuéntanos brevemente tu situación jurídica, fechas clave o el objetivo que buscas..."
-                    required
+                    placeholder="Si lo deseas, cuéntanos brevemente tu situación jurídica o fechas clave..."
                   ></textarea>
                   <span class="field-error" id="error-mensaje" role="alert" aria-live="polite"></span>
                 </div>
@@ -774,10 +961,106 @@
                 ¡Solicitud recibida! Nuestro asistente se pondrá en contacto contigo en breve para confirmar tu cita.
               </p>
               <div class="success-summary" id="success-summary"></div>
-              <button type="button" class="btn btn-outline-dark" id="reset-form-btn">
-                Enviar otra consulta
-              </button>
+              <div class="success-actions">
+                <a
+                  href="https://wa.me/573142734514?text=Hola%2C%20acabo%20de%20enviar%20mi%20solicitud%20en%20el%20sitio%20web%20y%20deseo%20atenci%C3%B3n%20inmediata."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp-solid js-whatsapp-link"
+                  id="success-whatsapp-btn"
+                >
+                  <svg class="icon-wa" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21a9 9 0 1 0-7.605-4.18L3 21l4.324-1.352A8.96 8.96 0 0 0 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.1.1-.2.3-.1.5.3.6.9 1.3 1.5 1.7.7.5 1.3.7 1.6.8.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.6 0 .7-.4 1.4-1.1 1.7-.6.3-1.4.3-2.5-.1-1.3-.4-2.8-1.4-4-2.8-1.2-1.4-1.8-2.7-1.9-3.9-.1-.9.3-1.5.8-1.7Z" fill="currentColor"/>
+                  </svg>
+                  <span>Escribir por WhatsApp ahora</span>
+                </a>
+                <button type="button" class="btn btn-outline-dark" id="reset-form-btn">
+                  Enviar otra consulta
+                </button>
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. SECCIÓN NUESTRA UBICACIÓN
+         ========================================================================= -->
+    <section class="section section-white location-section" id="ubicacion" aria-labelledby="ubicacion-title">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-info reveal">
+            <span class="eyebrow">Atención Presencial en Bogotá</span>
+            <h2 class="section-title location-title" id="ubicacion-title">Nuestra Ubicación</h2>
+            <p class="location-lead">
+              Visítanos en nuestra sede principal en el occidente de Bogotá o coordina una reunión virtual desde cualquier lugar de Colombia.
+            </p>
+
+            <div class="location-card">
+              <div class="location-detail">
+                <span class="location-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11Z" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Dirección de la Oficina</strong>
+                  <span>Calle 12 A No 71 B 40 - Nueva Alsacia, Bogotá D.C.</span>
+                </div>
+              </div>
+
+              <div class="location-detail">
+                <span class="location-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 4.5h4l2 5-2.5 1.5a11 11 0 0 0 4.5 4.5L14.5 13l5 2v4a2 2 0 0 1-2 2A15.5 15.5 0 0 1 3 6.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Teléfonos de Contacto</strong>
+                  <span>Móvil / WhatsApp: 314 273 4514 · Fijo: (601) 475 6716</span>
+                </div>
+              </div>
+
+              <div class="location-detail">
+                <span class="location-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="m4.5 7 7.5 5.5L19.5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Correo Electrónico</strong>
+                  <span>oemabogados@hotmail.com</span>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Calle+12A+No+71B+40+Nueva+Alsacia+Bogota"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold btn-lg location-btn"
+            >
+              <svg viewBox="0 0 20 20" fill="none" class="icon-wa" aria-hidden="true">
+                <path d="M10 17.5s5.833-4.738 5.833-9.167a5.833 5.833 0 1 0-11.666 0C4.167 12.762 10 17.5 10 17.5Z" stroke="currentColor" stroke-width="1.75"/>
+                <circle cx="10" cy="8.333" r="2" stroke="currentColor" stroke-width="1.75"/>
+              </svg>
+              <span>VER EN GOOGLE MAPS</span>
+            </a>
+          </div>
+
+          <div class="location-map-wrap reveal">
+            <iframe
+              title="Ubicación de Martín Moreno Abogados - Calle 12 A No 71 B 40 - Nueva Alsacia, Bogotá"
+              class="location-map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Calle%2012A%20No%2071B%2040%2C%20Nueva%20Alsacia%2C%20Bogot%C3%A1&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              allowfullscreen
+            ></iframe>
           </div>
         </div>
       </div>
@@ -785,27 +1068,42 @@
   </main>
 
   <!-- =========================================================================
-       7. FOOTER PROFESIONAL
+       10. FOOTER PROFESIONAL CON LOGO OFICIAL Y DATOS REALES
        ========================================================================= -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="#top" class="brand brand--footer" aria-label="Martín Moreno Abogados">
-            <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="#1E293B" stroke="#C5A059" stroke-width="1.5"/>
-              <path d="M11 33V15L17.5 25L24 15V33" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M24 33V15L30.5 25L37 15V33" stroke="#C5A059" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <img
+              src="logo.png"
+              alt="Logotipo Martín Moreno Abogados"
+              class="brand-logo-img brand-logo-img--footer"
+              width="52"
+              height="52"
+            />
             <span class="brand-text">
-              <span class="brand-acronym">MM</span>
-              <span class="brand-divider" aria-hidden="true">|</span>
-              <span class="brand-name">Martín Moreno <span class="brand-sub">Abogados</span></span>
+              <span class="brand-name brand-name--upper">MARTÍN MORENO <span class="brand-sub">ABOGADOS</span></span>
             </span>
           </a>
           <p class="footer-desc">
-            Firma de asesoría jurídica integral, ágil y personalizada en Colombia. Soluciones estratégicas para proteger tus derechos, contratos y empresa.
+            Consultoría jurídica integral desde 2013 y más de 15 años de experiencia al servicio de funcionarios públicos, miembros de la Policía Nacional, Fuerzas Militares y la comunidad en general.
           </p>
+          <ul class="footer-contact-list">
+            <li>
+              <strong>Dirección:</strong> Calle 12 A No 71 B 40 - Nueva Alsacia, Bogotá D.C.
+            </li>
+            <li>
+              <strong>Móvil / WhatsApp:</strong>
+              <a href="tel:+573142734514">314 273 4514</a> |
+              <strong>Fijo:</strong>
+              <a href="tel:+576014756716">(601) 475 6716</a>
+            </li>
+            <li>
+              <strong>Correo:</strong>
+              <a href="mailto:oemabogados@hotmail.com">oemabogados@hotmail.com</a>
+            </li>
+          </ul>
           <p class="footer-portal">
             Portal digital:
             <a href="https://martinmorenoabogados.digitalcard.lat" target="_blank" rel="noopener noreferrer">
@@ -817,22 +1115,23 @@
         <div class="footer-col">
           <h4>Enlaces Rápidos</h4>
           <ul class="footer-links">
+            <li><a href="#conocenos">Conócenos</a></li>
             <li><a href="#solucion">El Problema vs. Solución</a></li>
-            <li><a href="#areas">Áreas de Práctica</a></li>
-            <li><a href="#proceso">Cómo Funciona</a></li>
+            <li><a href="#areas">Servicios Jurídicos</a></li>
+            <li><a href="#mi-proceso">Consulta tu Proceso</a></li>
             <li><a href="#consulta">Agendar Consulta</a></li>
+            <li><a href="#ubicacion">Nuestra Ubicación</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Áreas Jurídicas</h4>
+          <h4>Especialidades</h4>
           <ul class="footer-links">
-            <li><a href="#areas">Derecho Civil y de Familia</a></li>
-            <li><a href="#areas">Derecho Laboral y Seguridad Social</a></li>
-            <li><a href="#areas">Derecho Comercial y Empresarial</a></li>
+            <li><a href="#areas">Derecho Administrativo</a></li>
+            <li><a href="#areas">Derecho Disciplinario</a></li>
             <li><a href="#areas">Derecho Penal</a></li>
-            <li><a href="#areas">Derecho Administrativo y Constitucional</a></li>
-            <li><a href="#areas">Derecho Tributario e Insolvencia</a></li>
+            <li><a href="#areas">Derecho Penal Militar</a></li>
+            <li><a href="#areas">Derecho de Familia</a></li>
           </ul>
         </div>
 
@@ -846,6 +1145,10 @@
             <li>
               <span>Sábados</span>
               <strong>9:00 a.m. – 12:00 m.</strong>
+            </li>
+            <li>
+              <span>Sede Principal</span>
+              <strong>Nueva Alsacia, Bogotá D.C.</strong>
             </li>
             <li>
               <span>Modalidad</span>
@@ -874,7 +1177,7 @@
        BOTÓN FLOTANTE DE WHATSAPP
        ========================================================================= -->
   <a
-    href="https://wa.me/573000000000?text=Hola%2C%20deseo%20agendar%20una%20consulta%20legal%20con%20Mart%C3%ADn%20Moreno%20Abogados."
+    href="https://wa.me/573142734514?text=Hola%2C%20deseo%20agendar%20una%20consulta%20legal%20con%20Mart%C3%ADn%20Moreno%20Abogados."
     target="_blank"
     rel="noopener noreferrer"
     class="whatsapp-float js-whatsapp-link"
@@ -886,6 +1189,216 @@
       <path d="M11.1 10.25c.22-.45.45-.47.82-.47h.6c.22 0 .45.1.56.44l.8 1.9c.12.33.03.58-.14.8l-.48.58c-.14.17-.22.34-.08.58.37.7 1.04 1.52 1.77 2.02.82.56 1.52.78 1.88.9.25.08.45.02.6-.16l.7-.84c.2-.24.47-.28.8-.13l1.78.83c.35.16.47.37.47.72 0 .82-.48 1.63-1.3 1.98-.7.3-1.64.35-2.92-.12-1.52-.48-3.27-1.64-4.68-3.28-1.4-1.64-2.1-3.16-2.2-4.56-.1-1.05.35-1.76.94-2Z" fill="#FFFFFF"/>
     </svg>
   </a>
+
+  <!-- =========================================================================
+       WIDGET FLOTANTE: ASISTENTE JURÍDICO VIRTUAL
+       ========================================================================= -->
+  <div class="assistant-widget" id="assistant-widget">
+    <section
+      class="assistant-window"
+      id="assistant-window"
+      hidden
+      aria-label="Asistente Virtual - Martín Moreno Abogados"
+    >
+      <header class="assistant-header">
+        <div class="assistant-header-info">
+          <span class="assistant-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 4v16M6 8h12M6 8l-2.2 5a2.4 2.4 0 0 0 4.4 0L6 8Zm12 0-2.2 5a2.4 2.4 0 0 0 4.4 0L18 8ZM8 20h8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div>
+            <h3>Asistente Virtual - Martín Moreno Abogados</h3>
+            <span class="assistant-status">Orientación jurídica inmediata</span>
+          </div>
+        </div>
+        <div class="assistant-header-actions">
+          <button
+            type="button"
+            class="assistant-icon-btn"
+            id="assistant-reset-btn"
+            title="Reiniciar conversación"
+            aria-label="Reiniciar conversación"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 9.5a5.5 5.5 0 0 1 9.6-3.6L16 7.5m0-3.5v3.5h-3.5M15.5 10.5a5.5 5.5 0 0 1-9.6 3.6L4 12.5m0 3.5v-3.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="assistant-icon-btn"
+            id="assistant-close-btn"
+            aria-label="Cerrar asistente virtual"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5l10 10m0-10L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="assistant-body" id="assistant-messages" role="log" aria-live="polite"></div>
+    </section>
+
+    <button
+      type="button"
+      class="assistant-bubble"
+      id="assistant-toggle-btn"
+      aria-expanded="false"
+      aria-controls="assistant-window"
+    >
+      <span class="assistant-bubble-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 4v15M6.5 8h11M6.5 8 4.4 12.6a2.3 2.3 0 0 0 4.2 0L6.5 8Zm11 0-2.1 4.6a2.3 2.3 0 0 0 4.2 0L17.5 8ZM8.5 19h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="assistant-bubble-text">¿Dudas sobre tu caso?</span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: DETALLES DEL SERVICIO JURÍDICO
+       ========================================================================= -->
+  <div class="modal-backdrop" id="service-modal" hidden role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+    <div class="modal-dialog modal-dialog--service">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Especialidad Jurídica</span>
+          <h3 id="service-modal-title">Área Legal</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-service-modal" aria-label="Cerrar ventana">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10m0-10L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="service-modal-desc" id="service-modal-desc"></p>
+        <div class="service-modal-list-box">
+          <h4>Trámites y actuaciones principales</h4>
+          <ul class="service-modal-list" id="service-modal-list"></ul>
+        </div>
+      </div>
+
+      <div class="modal-footer modal-footer--between modal-footer--padded">
+        <button type="button" class="btn btn-outline-dark" id="cancel-service-modal">Cerrar</button>
+        <button type="button" class="btn btn-gold" id="schedule-service-modal">
+          <span>Agendar asesoría en esta área</span>
+          <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.167 10h11.666m0 0L10.833 5m5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CONSULTA TU PROCESO Y ESTADO DE CUENTA
+       ========================================================================= -->
+  <div class="modal-backdrop" id="process-modal" hidden role="dialog" aria-modal="true" aria-labelledby="process-modal-title">
+    <div class="modal-dialog modal-dialog--process">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Clientes Actuales</span>
+          <h3 id="process-modal-title">Consultar mi Proceso o Estado de Cuenta</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-process-modal" aria-label="Cerrar ventana">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10m0-10L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="process-query-form" class="modal-form" novalidate>
+        <p class="modal-intro">
+          Completa los datos que tengas a la mano para enviarnos tu consulta directamente por WhatsApp. Todos los campos son opcionales.
+        </p>
+
+        <div class="form-group">
+          <label for="proc-nombre" class="form-label">Nombre completo</label>
+          <input
+            type="text"
+            id="proc-nombre"
+            name="proc_nombre"
+            class="form-control"
+            placeholder="Ej. Juan Carlos Mendoza"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="proc-documento" class="form-label">Número de Cédula o Radicado</label>
+          <input
+            type="text"
+            id="proc-documento"
+            name="proc_documento"
+            class="form-control"
+            placeholder="Ej. C.C. 1020304050 o Radicado 2025-00123"
+          />
+        </div>
+
+        <fieldset class="process-fieldset">
+          <legend class="form-label">¿Qué deseas consultar?</legend>
+          <div class="process-radio-list">
+            <label class="process-radio-option">
+              <input
+                type="radio"
+                name="proc_tipo"
+                value="Estado del proceso"
+                checked
+              />
+              <span>Estado del proceso</span>
+            </label>
+            <label class="process-radio-option">
+              <input
+                type="radio"
+                name="proc_tipo"
+                value="Estado de cuenta y abonos"
+              />
+              <span>Estado de cuenta y abonos</span>
+            </label>
+            <label class="process-radio-option">
+              <input
+                type="radio"
+                name="proc_tipo"
+                value="Paz y salvo"
+              />
+              <span>Paz y salvo</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="proc-nota" class="form-label">Nota adicional o adjuntar archivo (Opcional)</label>
+          <textarea
+            id="proc-nota"
+            name="proc_nota"
+            class="form-control form-textarea form-textarea--compact"
+            rows="2"
+            placeholder="Escribe una observación breve si lo deseas..."
+          ></textarea>
+          <label for="proc-archivo" class="file-upload-box">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 13V4.5m0 0L6.5 8M10 4.5 13.5 8M4 13.5v1a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 16 14.5v-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="proc-archivo-label">Adjuntar archivo de referencia (PDF, imagen o documento)</span>
+            <input type="file" id="proc-archivo" name="proc_archivo" class="file-upload-input" />
+          </label>
+        </div>
+
+        <div class="modal-footer modal-footer--between">
+          <button type="button" class="btn btn-outline-dark" id="cancel-process-modal">Cancelar</button>
+          <button type="submit" class="btn btn-gold">
+            <svg class="icon-wa" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21a9 9 0 1 0-7.605-4.18L3 21l4.324-1.352A8.96 8.96 0 0 0 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.1.1-.2.3-.1.5.3.6.9 1.3 1.5 1.7.7.5 1.3.7 1.6.8.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.6 0 .7-.4 1.4-1.1 1.7-.6.3-1.4.3-2.5-.1-1.3-.4-2.8-1.4-4-2.8-1.2-1.4-1.8-2.7-1.9-3.9-.1-.9.3-1.5.8-1.7Z" fill="currentColor"/>
+            </svg>
+            <span>Consultar por WhatsApp</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- =========================================================================
        MODAL DE POLÍTICA DE TRATAMIENTO DE DATOS (LEY 1581 DE 2012)
@@ -905,7 +1418,7 @@
           En cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong> y el <strong>Decreto 1377 de 2013</strong> de la República de Colombia, <strong>Martín Moreno Abogados</strong> informa que los datos personales suministrados a través de este formulario (nombre, teléfono/WhatsApp, correo electrónico, área legal y descripción del caso) serán tratados bajo estrictos principios de confidencialidad, seguridad y finalidad.
         </p>
         <p>
-          <strong>Finalidad del tratamiento:</strong> Gestionar su solicitud de consulta jurídica, validar disponibilidad de agendamiento, contactarlo por medios telefónicos, mensajería instantánea (WhatsApp) o correo electrónico, y prestar el acompañamiento profesional requerido.
+          <strong>Finalidad del tratamiento:</strong> Gestionar su solicitud de consulta jurídica, validar disponibilidad de agendamiento, contactarlo por medios telefónicos, mensajería instantánea (WhatsApp) o correo electrónico (oemabogados@hotmail.com), y prestar el acompañamiento profesional requerido.
         </p>
         <p>
           <strong>Derechos del titular:</strong> Como titular de los datos personales, usted tiene derecho a conocer, actualizar, rectificar y solicitar la supresión de su información, así como a revocar la autorización otorgada en cualquier momento mediante comunicación directa a los canales oficiales de la firma.
