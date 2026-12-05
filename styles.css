@@ -1,14 +1,11 @@
 /* ============================================================================
-   MARTÍN MORENO ABOGADOS — DESIGN SYSTEM & STYLES
-   Paleta: Navy profundo (#0F172A / #1E293B), Dorado/Bronce (#C5A059),
-           Blanco (#FFFFFF) y Gris muy claro (#F8FAFC)
+   MARTÍN MORENO ABOGADOS — DESIGN SYSTEM & STYLES (EDICIÓN BUFETE ÉLITE)
    ============================================================================ */
 
 :root {
-  /* Colores principales */
-  --navy-950: #090e1a;
-  --navy-900: #0f172a;
-  --navy-800: #1e293b;
+  --navy-950: #080b12;
+  --navy-900: #0e131f;
+  --navy-800: #182136;
   --navy-700: #334155;
   --slate-600: #475569;
   --slate-500: #64748b;
@@ -18,14 +15,12 @@
   --surface-light: #f8fafc;
   --white: #ffffff;
 
-  /* Acentos institucionales */
   --gold-500: #c5a059;
-  --gold-400: #d4b475;
-  --gold-600: #a88440;
+  --gold-400: #d8b979;
+  --gold-600: #9e7b38;
   --gold-tint: rgba(197, 160, 89, 0.12);
   --gold-border: rgba(197, 160, 89, 0.35);
 
-  /* Estados semánticos */
   --success-600: #15803d;
   --success-bg: #f0fdf4;
   --error-600: #b91c1c;
@@ -33,27 +28,23 @@
   --whatsapp: #25d366;
   --whatsapp-dark: #1ebe5b;
 
-  /* Tipografía */
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Sombras y radios */
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 24px 55px rgba(15, 23, 42, 0.14);
-  --shadow-gold: 0 12px 30px rgba(197, 160, 89, 0.25);
+  --shadow-sm: 0 2px 10px rgba(8, 11, 18, 0.05);
+  --shadow-md: 0 12px 32px rgba(8, 11, 18, 0.09);
+  --shadow-lg: 0 24px 60px rgba(8, 11, 18, 0.16);
+  --shadow-gold: 0 12px 30px rgba(197, 160, 89, 0.28);
 
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-full: 9999px;
 
-  /* Transiciones */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition: 0.28s var(--ease-out);
 }
 
-/* Reset y base */
 *,
 *::before,
 *::after {
@@ -96,7 +87,6 @@ textarea {
   font-size: inherit;
 }
 
-/* Accesibilidad: foco visible elegante */
 :focus-visible {
   outline: 2px solid var(--gold-500);
   outline-offset: 3px;
@@ -119,7 +109,7 @@ h2,
   font-family: var(--font-serif);
   font-weight: 700;
   letter-spacing: -0.015em;
-  line-height: 1.12;
+  line-height: 1.15;
 }
 
 .section {
@@ -148,7 +138,7 @@ h2,
 }
 
 .section-title {
-  font-size: clamp(2.1rem, 3.6vw, 2.95rem);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
   color: var(--navy-900);
   margin-top: 0.75rem;
   margin-bottom: 1rem;
@@ -159,7 +149,7 @@ h2,
 }
 
 .section-subtitle {
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--slate-600);
   line-height: 1.7;
 }
@@ -172,7 +162,7 @@ h2,
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -241,7 +231,7 @@ h2,
 .btn-gold:hover {
   background-color: var(--gold-400);
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px rgba(197, 160, 89, 0.34);
+  box-shadow: 0 16px 34px rgba(197, 160, 89, 0.35);
 }
 
 .btn-outline-light {
@@ -303,30 +293,23 @@ h2,
   gap: 1.5rem;
   padding: 0.7rem 1.15rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-  transition: background-color var(--transition), box-shadow var(--transition),
-    border-color var(--transition);
+  box-shadow: 0 12px 32px rgba(8, 11, 18, 0.08);
+  transition: background-color var(--transition), box-shadow var(--transition);
 }
 
 .navbar-wrapper.is-scrolled .navbar {
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 40px rgba(8, 11, 18, 0.12);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  flex-shrink: 0;
-}
-
-.brand-logo {
-  width: 40px;
-  height: 40px;
   flex-shrink: 0;
 }
 
@@ -338,7 +321,7 @@ h2,
   border: 1.5px solid var(--gold-500);
   background-color: var(--navy-950);
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 4px 12px rgba(8, 11, 18, 0.18);
 }
 
 .brand-logo-img--footer {
@@ -359,20 +342,6 @@ h2,
   color: var(--navy-900);
   font-size: 0.98rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.brand-acronym {
-  color: var(--gold-600);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.brand-divider {
-  color: var(--slate-400);
-  font-weight: 400;
 }
 
 .brand-sub {
@@ -434,7 +403,7 @@ h2,
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--navy-800);
-  background-color: rgba(15, 23, 42, 0.04);
+  background-color: rgba(8, 11, 18, 0.04);
   border: 1px solid var(--slate-200);
   border-radius: var(--radius-sm);
 }
@@ -551,8 +520,8 @@ h2,
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 80%);
 }
@@ -568,7 +537,7 @@ h2,
   height: 480px;
   top: -120px;
   right: -90px;
-  background: radial-gradient(circle, rgba(197, 160, 89, 0.22) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(197, 160, 89, 0.24) 0%, transparent 70%);
   animation: floatSlow 12s ease-in-out infinite alternate;
 }
 
@@ -607,7 +576,7 @@ h2,
   padding: 0.45rem 1rem;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(197, 160, 89, 0.35);
+  border: 1px solid rgba(197, 160, 89, 0.38);
   color: var(--gold-400);
   font-size: 0.84rem;
   font-weight: 600;
@@ -620,13 +589,13 @@ h2,
   height: 8px;
   border-radius: 50%;
   background-color: var(--gold-400);
-  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.2);
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.22);
 }
 
 .hero-title {
-  font-size: clamp(2.55rem, 5.2vw, 4.15rem);
+  font-size: clamp(2.4rem, 4.8vw, 3.85rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.12;
   color: var(--white);
   margin-bottom: 1.45rem;
 }
@@ -638,7 +607,7 @@ h2,
 }
 
 .hero-subtitle {
-  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  font-size: clamp(1.02rem, 1.5vw, 1.16rem);
   color: var(--slate-200);
   max-width: 650px;
   margin-bottom: 2.25rem;
@@ -724,7 +693,7 @@ h2,
 }
 
 .comparison-card--solution {
-  background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  background: linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
   color: var(--white);
   border: 1px solid var(--gold-border);
   box-shadow: var(--shadow-lg);
@@ -743,11 +712,11 @@ h2,
 
 .comparison-header h3 {
   font-family: var(--font-serif);
-  font-size: 1.85rem;
+  font-size: 1.72rem;
   font-weight: 700;
   margin-top: 0.85rem;
   margin-bottom: 0.45rem;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 .comparison-card--problem .comparison-header h3 {
@@ -760,7 +729,7 @@ h2,
 }
 
 .comparison-card--solution .comparison-header p {
-  color: var(--slate-300, #cbd5e1);
+  color: #cbd5e1;
 }
 
 .comparison-tag {
@@ -855,12 +824,6 @@ h2,
 /* ============================================================================
    4. ÁREAS DE PRÁCTICA / SERVICIOS JURÍDICOS
    ============================================================================ */
-.practice-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem;
-}
-
 .practice-grid--five {
   display: flex;
   flex-wrap: wrap;
@@ -882,23 +845,36 @@ h2,
   flex-direction: column;
   gap: 1.1rem;
   position: relative;
+  overflow: hidden;
   transition: transform var(--transition), box-shadow var(--transition),
     border-color var(--transition), background-color var(--transition);
+}
+
+.practice-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--navy-900), var(--gold-500));
+  opacity: 0;
+  transition: opacity var(--transition);
 }
 
 .practice-card:hover {
   background-color: var(--white);
   border-color: var(--gold-500);
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
+}
+
+.practice-card:hover::after {
+  opacity: 1;
 }
 
 .practice-icon {
   width: 54px;
   height: 54px;
   border-radius: 14px;
-  background-color: var(--navy-900);
-  color: var(--gold-400);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -906,10 +882,10 @@ h2,
 }
 
 .practice-icon--gold {
-  background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-800) 100%);
   color: var(--gold-400);
   border: 1px solid var(--gold-border);
-  box-shadow: 0 8px 20px rgba(197, 160, 89, 0.16);
+  box-shadow: 0 8px 20px rgba(197, 160, 89, 0.18);
 }
 
 .practice-icon svg {
@@ -918,42 +894,23 @@ h2,
 }
 
 .practice-card:hover .practice-icon {
-  background-color: var(--gold-500);
+  background: var(--gold-500);
   color: var(--navy-950);
   transform: scale(1.04);
 }
 
 .practice-title {
   font-family: var(--font-serif);
-  font-size: 1.65rem;
+  font-size: 1.48rem;
   font-weight: 700;
   color: var(--navy-900);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .practice-desc {
   font-size: 0.96rem;
   color: var(--slate-600);
   line-height: 1.65;
-}
-
-.practice-tags {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: auto;
-  padding-top: 0.35rem;
-}
-
-.practice-tags li {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--navy-700);
-  background-color: var(--white);
-  border: 1px solid var(--slate-200);
-  padding: 0.32rem 0.72rem;
-  border-radius: var(--radius-full);
 }
 
 .practice-link {
@@ -964,7 +921,7 @@ h2,
   font-weight: 700;
   color: var(--navy-900);
   margin-top: auto;
-  padding-top: 0.4rem;
+  padding-top: 0.5rem;
   width: fit-content;
   background: none;
   border: none;
@@ -1022,7 +979,7 @@ h2,
 
 .step-number {
   font-family: var(--font-serif);
-  font-size: 2.35rem;
+  font-size: 2.25rem;
   font-weight: 700;
   color: var(--gold-400);
   line-height: 1;
@@ -1047,7 +1004,7 @@ h2,
 
 .step-card h3 {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.42rem;
   font-weight: 700;
   color: var(--white);
   line-height: 1.25;
@@ -1170,7 +1127,7 @@ h2,
 
 .form-header h3 {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   color: var(--navy-900);
   margin-bottom: 0.25rem;
 }
@@ -1311,7 +1268,7 @@ h2,
   align-items: center;
   gap: 0.45rem;
   padding: 0 0.8rem;
-  background-color: rgba(15, 23, 42, 0.05);
+  background-color: rgba(8, 11, 18, 0.05);
   border-right: 1px solid var(--slate-200);
   font-size: 0.9rem;
   font-weight: 700;
@@ -1324,7 +1281,7 @@ h2,
   width: 20px;
   height: 14px;
   border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 0 0 1px rgba(8, 11, 18, 0.12);
   flex-shrink: 0;
 }
 
@@ -1441,7 +1398,6 @@ h2,
   border: 1px solid #fecaca;
 }
 
-/* Estado de carga en botón */
 .btn-submit {
   position: relative;
 }
@@ -1492,7 +1448,7 @@ h2,
 
 .form-success h3 {
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: 1.85rem;
   color: var(--navy-900);
   margin-bottom: 0.65rem;
 }
@@ -1592,7 +1548,7 @@ h2,
   gap: 0.45rem;
   font-size: 0.85rem;
   line-height: 1.55;
-  color: var(--slate-300, #cbd5e1);
+  color: #cbd5e1;
 }
 
 .footer-contact-list strong {
@@ -1664,7 +1620,7 @@ h2,
 }
 
 .about-tab.is-active {
-  background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-800) 100%);
   color: var(--white);
   border-color: var(--gold-500);
   box-shadow: var(--shadow-md);
@@ -1672,7 +1628,7 @@ h2,
 
 .about-tab-num {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--gold-500);
 }
@@ -1729,10 +1685,10 @@ h2,
 
 .about-panel-body h3 {
   font-family: var(--font-serif);
-  font-size: 1.85rem;
+  font-size: 1.72rem;
   color: var(--navy-900);
   margin-bottom: 0.65rem;
-  line-height: 1.15;
+  line-height: 1.18;
 }
 
 .about-panel-body p {
@@ -1758,10 +1714,10 @@ h2,
 .about-highlight-item strong {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--navy-900);
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .about-highlight-item span {
@@ -1801,7 +1757,7 @@ h2,
 .portal-title {
   color: var(--white);
   text-align: left;
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-size: clamp(1.85rem, 2.9vw, 2.4rem);
 }
 
 .portal-desc {
@@ -1850,7 +1806,6 @@ h2,
   text-align: right;
 }
 
-/* Modal Consultar mi Proceso */
 .modal-dialog--process {
   max-width: 540px;
 }
@@ -1863,6 +1818,10 @@ h2,
   letter-spacing: 0.12em;
   color: var(--gold-600);
   margin-bottom: 0.25rem;
+}
+
+.modal-kicker--gold {
+  color: var(--gold-400);
 }
 
 .modal-form {
@@ -1935,37 +1894,78 @@ h2,
   background-color: var(--surface-light);
 }
 
-/* Modal de Detalles de Servicio */
+/* ============================================================================
+   MODAL EJECUTIVO DE DETALLES DE SERVICIO (BUFETE ÉLITE)
+   ============================================================================ */
 .modal-dialog--service {
-  max-width: 620px;
+  max-width: 650px;
+  border: 1px solid var(--gold-border);
+}
+
+.modal-header--executive {
+  background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 100%);
+  border-bottom: 2px solid var(--gold-500);
+  color: var(--white);
+}
+
+.modal-header--executive h3 {
+  color: var(--white);
+  font-size: 1.55rem;
+  letter-spacing: 0.01em;
+}
+
+.modal-close--dark {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
+.modal-close--dark:hover {
+  background: rgba(197, 160, 89, 0.25);
+  border-color: var(--gold-400);
+}
+
+.service-modal-audience {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  background-color: var(--gold-tint);
+  border: 1px solid var(--gold-border);
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-full);
+  width: fit-content;
 }
 
 .service-modal-desc {
-  font-size: 0.97rem;
+  font-size: 0.96rem;
   color: var(--navy-800);
-  line-height: 1.7;
+  line-height: 1.72;
 }
 
 .service-modal-list-box {
   background-color: var(--surface-light);
   border: 1px solid var(--slate-200);
+  border-left: 3.5px solid var(--gold-500);
   border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
+  padding: 1.2rem 1.35rem;
 }
 
 .service-modal-list-box h4 {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--gold-600);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.8rem;
 }
 
 .service-modal-list {
   list-style: none;
   display: grid;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .service-modal-list li {
@@ -1980,14 +1980,13 @@ h2,
   content: "";
   position: absolute;
   left: 0;
-  top: 0.45rem;
+  top: 0.46rem;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background-color: var(--gold-500);
 }
 
-/* Campo opcional de archivo en Modal Consultar mi Proceso */
 .file-upload-box {
   display: flex;
   align-items: center;
@@ -2184,7 +2183,7 @@ h2,
 }
 
 /* ============================================================================
-   BOTÓN FLOTANTE DE WHATSAPP
+   BOTÓN FLOTANTE DE WHATSAPP DIRECTO
    ============================================================================ */
 .whatsapp-float {
   position: fixed;
@@ -2252,7 +2251,7 @@ body.assistant-is-open .whatsapp-float {
 }
 
 /* ============================================================================
-   WIDGET FLOTANTE: ASISTENTE JURÍDICO VIRTUAL
+   WIDGET FLOTANTE: ASISTENTE JURÍDICO IA ILIMITADO
    ============================================================================ */
 .assistant-widget {
   position: fixed;
@@ -2274,7 +2273,7 @@ body.assistant-is-open .whatsapp-float {
   background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
   color: var(--white);
   border: 1.5px solid var(--gold-500);
-  box-shadow: 0 14px 32px rgba(9, 14, 26, 0.36);
+  box-shadow: 0 14px 32px rgba(8, 11, 18, 0.38);
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 700;
@@ -2284,7 +2283,7 @@ body.assistant-is-open .whatsapp-float {
 .assistant-bubble:hover {
   transform: translateY(-3px);
   border-color: var(--gold-400);
-  box-shadow: 0 18px 38px rgba(9, 14, 26, 0.45), 0 0 0 3px rgba(197, 160, 89, 0.2);
+  box-shadow: 0 18px 38px rgba(8, 11, 18, 0.45), 0 0 0 3px rgba(197, 160, 89, 0.22);
 }
 
 .assistant-bubble-icon {
@@ -2305,19 +2304,15 @@ body.assistant-is-open .whatsapp-float {
   height: 18px;
 }
 
-.assistant-bubble-text {
-  letter-spacing: 0.01em;
-}
-
 .assistant-window {
-  width: min(390px, calc(100vw - 2rem));
-  max-height: min(560px, calc(100vh - 7.5rem));
+  width: min(400px, calc(100vw - 2rem));
+  height: min(540px, calc(100vh - 7rem));
   display: flex;
   flex-direction: column;
   background-color: var(--white);
   border-radius: var(--radius-lg);
   border: 1px solid var(--gold-border);
-  box-shadow: 0 24px 60px rgba(9, 14, 26, 0.28);
+  box-shadow: 0 24px 60px rgba(8, 11, 18, 0.3);
   overflow: hidden;
   animation: fadeInUp 0.26s var(--ease-out);
 }
@@ -2335,6 +2330,7 @@ body.assistant-is-open .whatsapp-float {
   background: linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 100%);
   color: var(--white);
   border-bottom: 2px solid var(--gold-500);
+  flex-shrink: 0;
 }
 
 .assistant-header-info {
@@ -2428,11 +2424,12 @@ body.assistant-is-open .whatsapp-float {
 }
 
 .assistant-msg {
-  max-width: 92%;
+  max-width: 90%;
   padding: 0.78rem 0.95rem;
   border-radius: 14px;
   font-size: 0.87rem;
-  line-height: 1.52;
+  line-height: 1.55;
+  white-space: pre-line;
   animation: fadeInUp 0.22s var(--ease-out);
 }
 
@@ -2452,123 +2449,104 @@ body.assistant-is-open .whatsapp-float {
   border-bottom-right-radius: 4px;
 }
 
+.assistant-msg--typing {
+  color: var(--slate-500);
+  font-style: italic;
+}
+
 .assistant-quick-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.48rem;
+  gap: 0.45rem;
   animation: fadeInUp 0.25s var(--ease-out);
 }
 
 .assistant-quick-btn {
-  padding: 0.48rem 0.78rem;
+  padding: 0.42rem 0.75rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--gold-border);
   background-color: var(--white);
   color: var(--navy-900);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition),
-    border-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .assistant-quick-btn:hover {
   background-color: var(--navy-900);
   color: var(--gold-400);
   border-color: var(--navy-900);
-  transform: translateY(-1px);
 }
 
-.assistant-inline-form {
-  background-color: var(--white);
-  border: 1px solid var(--slate-200);
-  border-radius: 14px;
-  padding: 0.95rem;
+.assistant-input-bar {
   display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  box-shadow: var(--shadow-sm);
-  animation: fadeInUp 0.25s var(--ease-out);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--white);
+  border-top: 1px solid var(--slate-200);
+  flex-shrink: 0;
 }
 
-.assistant-inline-form label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--navy-800);
-  display: block;
-  margin-bottom: 0.2rem;
-}
-
-.assistant-inline-form input {
-  width: 100%;
-  padding: 0.58rem 0.75rem;
-  border-radius: 8px;
+.assistant-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-full);
   border: 1.5px solid var(--slate-200);
   background-color: var(--surface-light);
   color: var(--navy-900);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
+  transition: border-color var(--transition), background-color var(--transition);
 }
 
-.assistant-inline-form input:focus {
+.assistant-chat-input:focus {
   outline: none;
   background-color: var(--white);
   border-color: var(--navy-900);
 }
 
-.assistant-inline-error {
-  font-size: 0.76rem;
-  color: var(--error-600);
-  font-weight: 600;
-}
-
-.btn-assistant-wa {
+.assistant-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--navy-900);
+  color: var(--gold-400);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  width: 100%;
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-  background-color: var(--whatsapp);
-  color: var(--white);
-  font-size: 0.9rem;
-  font-weight: 700;
-  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.3);
+  cursor: pointer;
+  flex-shrink: 0;
   transition: background-color var(--transition), transform var(--transition);
 }
 
-.btn-assistant-wa:hover {
-  background-color: var(--whatsapp-dark);
-  transform: translateY(-2px);
+.assistant-send-btn:hover:not(:disabled) {
+  background-color: var(--gold-500);
+  color: var(--navy-950);
+  transform: scale(1.05);
 }
 
-.btn-assistant-wa svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+.assistant-send-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
 }
 
-.assistant-restart-link {
-  background: none;
-  border: none;
-  color: var(--navy-700);
-  font-size: 0.79rem;
-  font-weight: 600;
-  text-decoration: underline;
-  cursor: pointer;
-  align-self: center;
-  margin-top: 0.2rem;
+.assistant-send-btn svg {
+  width: 17px;
+  height: 17px;
 }
 
 /* ============================================================================
-   MODAL DE POLÍTICA DE PRIVACIDAD (LEY 1581)
+   MODALES BASE
    ============================================================================ */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1100;
-  background: rgba(9, 14, 26, 0.72);
-  backdrop-filter: blur(5px);
+  background: rgba(8, 11, 18, 0.76);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2634,6 +2612,8 @@ body.assistant-is-open .whatsapp-float {
   font-size: 0.93rem;
   color: var(--slate-600);
   line-height: 1.65;
+  max-height: 70vh;
+  overflow-y: auto;
 }
 
 .modal-body strong {
@@ -2706,7 +2686,6 @@ body.assistant-is-open .whatsapp-float {
   }
 }
 
-/* Respeto a usuarios con movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2763,8 +2742,7 @@ body.assistant-is-open .whatsapp-float {
     display: inline-flex;
   }
 
-  .comparison-grid,
-  .practice-grid {
+  .comparison-grid {
     grid-template-columns: 1fr;
   }
 

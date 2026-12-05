@@ -1,15 +1,9 @@
 /**
  * ============================================================================
- * MARTÍN MORENO ABOGADOS — LÓGICA DE INTERFAZ, VALIDACIÓN Y CONEXIÓN N8N
+ * MARTÍN MORENO ABOGADOS — LÓGICA DE INTERFAZ, VALIDACIÓN Y CONEXIÓN IA
  * ============================================================================
- * Arquitectura modular en JavaScript puro (ES6+), sin dependencias externas.
- * Listo para despliegue directo en hosting compartido (Hostinger).
  */
 
-/**
- * CONFIGURACIÓN CENTRALIZADA
- * Conserva CONFIG.N8N_WEBHOOK_URL y CONFIG.WHATSAPP_NUMBER.
- */
 const CONFIG = {
   N8N_WEBHOOK_URL:
     'https://script.google.com/macros/s/AKfycbzcjU-0vR-pgUfsE8i4d3R6jF3XS5pUPkPcB1h6hYEjg9xyHNffTcby9cs7Rui_2JGeww/exec',
@@ -18,13 +12,14 @@ const CONFIG = {
 };
 
 /**
- * Contenido detallado de los 5 Servicios Jurídicos para el Modal Informativo.
+ * Contenido detallado de los 5 Servicios Jurídicos para el Modal Ejecutivo.
  */
 const SERVICE_DETAILS = {
   'Derecho Administrativo': {
     title: 'DERECHO ADMINISTRATIVO',
+    audience: 'Dirigido a: Funcionarios públicos, contratistas, Policía, FF.MM. y ciudadanos',
     description:
-      'Prestamos asesoría y representación con abogados expertos en Derecho Administrativo para la presentación de las diferentes acciones ante entidades públicas: Acción de nulidad, Acción de nulidad y restablecimiento del derecho, Responsabilidad del Estado (Acción de reparación directa), Acción popular, Acción de cumplimiento, Acción de tutela y Acción contractual.',
+      'Prestamos asesoría y representación con abogados expertos en Derecho Administrativo para la presentación de las diferentes acciones ante entidades públicas y la jurisdicción contencioso-administrativa.',
     items: [
       'Acción de nulidad',
       'Acción de nulidad y restablecimiento del derecho',
@@ -37,48 +32,52 @@ const SERVICE_DETAILS = {
   },
   'Derecho Disciplinario': {
     title: 'DERECHO DISCIPLINARIO',
+    audience: 'Dirigido a: Servidores públicos, Policía Nacional y Fuerzas Militares',
     description:
-      'Nuestros abogados tienen amplia experiencia en Derecho Disciplinario en el ámbito de función pública, Fuerzas Militares y Policía Nacional. Asumimos temas disciplinarios, prestacionales y administrativos desde el inicio de la indagación preliminar hasta el fallo de primera o segunda instancia, haciendo seguimiento a cada diligencia o prueba y manteniendo contacto constante con el investigado.',
+      'Nuestros abogados tienen amplia experiencia en Derecho Disciplinario en el ámbito de función pública, Fuerzas Militares y Policía Nacional, haciendo seguimiento constante a cada diligencia o prueba.',
     items: [
-      'Derecho Disciplinario en función pública, Fuerzas Militares y Policía Nacional',
-      'Asuntos disciplinarios, prestacionales y administrativos',
       'Defensa desde el inicio de la indagación preliminar',
-      'Representación hasta el fallo de primera o segunda instancia',
-      'Seguimiento permanente a cada diligencia o prueba y contacto constante con el investigado',
+      'Descargos, solicitud y práctica de pruebas en etapa de investigación',
+      'Representación y recursos hasta el fallo de primera o segunda instancia',
+      'Atención integral de asuntos disciplinarios, prestacionales y administrativos',
+      'Contacto permanente y reporte directo al investigado',
     ],
   },
   'Derecho Penal': {
     title: 'DERECHO PENAL',
+    audience: 'Dirigido a: Personas naturales privadas o públicas en defensa o representación de víctimas',
     description:
-      'Ofrecemos asesoría y defensa técnica integral en procesos penales en todas sus etapas, tanto para defensa como para representación de personas naturales privadas o públicas perjudicadas por conductas delictivas, buscando garantizar sus derechos a la verdad, la justicia y la reparación en todas sus formas.',
+      'Ofrecemos asesoría y defensa técnica integral en procesos penales en todas sus etapas, tanto para defensa como para representación de personas perjudicadas por conductas delictivas.',
     items: [
-      'Asesoría y defensa técnica integral en procesos penales en todas sus etapas',
-      'Representación de personas naturales privadas o públicas perjudicadas por conductas delictivas',
-      'Garantía de los derechos a la verdad, la justicia y la reparación en todas sus formas',
+      'Defensa técnica en todas las etapas del proceso penal (Ley 906 de 2004)',
+      'Representación en audiencias preliminares, preparatorias y juicio oral',
+      'Representación de víctimas (personas naturales privadas o públicas)',
+      'Garantía de los derechos a la verdad, la justicia y la reparación integral',
     ],
   },
   'Derecho Penal Militar': {
     title: 'DERECHO PENAL MILITAR',
+    audience: 'Dirigido a: Miembros activos y en retiro de las Fuerzas Militares y Policía Nacional',
     description:
-      'Realizamos el acompañamiento, asesoría y defensa especializada en cada uno de los procesos en los que, por razones del servicio, se vea inmerso el personal de las Fuerzas Militares o de la Policía Nacional. Procesos atendidos por especialistas y coordinados con las investigaciones disciplinarias paralelas y colisiones de competencia con la jurisdicción ordinaria.',
+      'Realizamos el acompañamiento, asesoría y defensa especializada en cada uno de los procesos en los que, por razones del servicio, se vea inmerso el personal de las Fuerzas Militares o de la Policía Nacional.',
     items: [
-      'Acompañamiento, asesoría y defensa especializada por actos del servicio (FF.MM. y Policía Nacional)',
-      'Atención directa por abogados especialistas en Justicia Penal Militar',
+      'Defensa especializada ante la Justicia Penal Militar por actos relacionados con el servicio',
+      'Atención directa por abogados especialistas en derecho operacional y militar',
       'Coordinación estratégica con investigaciones disciplinarias paralelas',
-      'Gestión de colisiones de competencia con la jurisdicción ordinaria',
+      'Gestión de colisiones de competencia frente a la jurisdicción ordinaria',
     ],
   },
   'Derecho de Familia': {
     title: 'DERECHO DE FAMILIA',
+    audience: 'Dirigido a: Familias, servidores públicos, miembros de la fuerza pública y particulares',
     description:
-      'Asesoramos de manera integral y cercana en todos los asuntos de familia buscando la mejor fórmula de solución jurídica: Nulidades matrimoniales, Sucesiones, Separación de bienes, Patria potestad, Capitulaciones matrimoniales, Divorcios, Acción de petición de herencia, Custodia de hijos, Procesos de adopción, Unión marital de hecho, Nulidad de testamentos y Privación de patria potestad.',
+      'Asesoramos de manera integral y cercana en todos los asuntos de familia buscando la mejor fórmula de solución jurídica y protección patrimonial.',
     items: [
-      'Nulidades matrimoniales y Divorcios',
-      'Sucesiones y Acción de petición de herencia',
-      'Separación de bienes y Capitulaciones matrimoniales',
-      'Patria potestad y Privación de patria potestad',
-      'Custodia de hijos y Procesos de adopción',
-      'Unión marital de hecho y Nulidad de testamentos',
+      'Divorcios, cesación de efectos civiles y nulidades matrimoniales',
+      'Custodia de hijos, regulación de visitas y fijación de alimentos',
+      'Sucesiones, acción de petición de herencia y nulidad de testamentos',
+      'Unión marital de hecho, sociedad patrimonial y separación de bienes',
+      'Patria potestad, privación de patria potestad, capitulaciones y adopciones',
     ],
   },
 };
@@ -87,10 +86,6 @@ const SERVICE_DETAILS = {
    1. UTILIDADES DE VALIDACIÓN Y FORMATEO EN TIEMPO REAL
    ============================================================================ */
 
-/**
- * Extrae exactamente los 10 dígitos del celular colombiano (sin duplicar el 57
- * si el usuario lo pegó desde el portapapeles).
- */
 function extractColombianCellDigits(rawValue) {
   let digits = rawValue.replace(/\D/g, '');
   if (digits.length === 12 && digits.startsWith('57')) {
@@ -130,12 +125,10 @@ const Validators = {
   },
 
   otro_servicio() {
-    // Campo opcional cuando se selecciona "Otro"
     return '';
   },
 
   mensaje() {
-    // Campo opcional según especificación del formulario de asesoría legal
     return '';
   },
 
@@ -147,9 +140,6 @@ const Validators = {
   },
 };
 
-/**
- * Muestra u oculta el error visual y accesible de un campo del formulario.
- */
 function setFieldFeedback(fieldEl, errorMessage) {
   const errorEl = document.getElementById(`error-${fieldEl.name}`);
   if (errorEl) {
@@ -161,7 +151,6 @@ function setFieldFeedback(fieldEl, errorMessage) {
     return !errorMessage;
   }
 
-  // En el campo teléfono el borde visual pertenece al contenedor .phone-input-group
   const visualTarget =
     fieldEl.name === 'telefono'
       ? document.getElementById('phone-input-group') || fieldEl
@@ -184,9 +173,6 @@ function setFieldFeedback(fieldEl, errorMessage) {
   return !errorMessage;
 }
 
-/**
- * Valida un campo individual según su atributo `name`.
- */
 function validateSingleField(fieldEl, formEl) {
   const validator = Validators[fieldEl.name];
   if (!validator) return true;
@@ -196,9 +182,6 @@ function validateSingleField(fieldEl, formEl) {
   return setFieldFeedback(fieldEl, errorMessage);
 }
 
-/**
- * Muestra u oculta el campo opcional `otro_servicio` cuando se selecciona "Otro".
- */
 function syncOtherServiceField(formEl) {
   const serviceSelect = formEl?.elements?.servicio;
   const otherGroup = document.getElementById('otro-servicio-group');
@@ -219,9 +202,6 @@ function syncOtherServiceField(formEl) {
   }
 }
 
-/**
- * Valida todos los campos requeridos del formulario.
- */
 function validateForm(formEl) {
   const fieldNames = ['nombre', 'telefono', 'email', 'servicio', 'otro_servicio', 'mensaje', 'politica'];
 
@@ -249,12 +229,9 @@ function validateForm(formEl) {
 }
 
 /* ============================================================================
-   2. MANEJO DE ESTADO VISUAL DEL FORMULARIO Y CONEXIÓN CON N8N
+   2. MANEJO DE ESTADO VISUAL DEL FORMULARIO Y CONEXIÓN CON GOOGLE APPS SCRIPT
    ============================================================================ */
 
-/**
- * Alterna el estado visual de carga en el botón de envío.
- */
 function setSubmitLoadingState(submitBtn, isLoading) {
   const labelEl = submitBtn.querySelector('.btn-label');
 
@@ -269,11 +246,6 @@ function setSubmitLoadingState(submitBtn, isLoading) {
   }
 }
 
-/**
- * Construye el objeto JSON limpio y estructurado para el Webhook de n8n.
- * - Concatena automáticamente `"57"` + los 10 dígitos limpios del teléfono.
- * - Si se seleccionó `"Otro"` y hay texto en `otro_servicio`, envía `"Otro: <texto>"`.
- */
 function buildConsultationPayload(formEl) {
   const cleanCellDigits = extractColombianCellDigits(formEl.elements.telefono.value);
   const formattedPhone = `57${cleanCellDigits}`;
@@ -288,19 +260,16 @@ function buildConsultationPayload(formEl) {
   return {
     nombre: formEl.elements.nombre.value.trim(),
     telefono: formattedPhone,
+    correo: formEl.elements.email.value.trim().toLowerCase(),
     email: formEl.elements.email.value.trim().toLowerCase(),
     servicio: resolvedService,
     mensaje: formEl.elements.mensaje.value.trim(),
     acepta_politica_ley_1581: Boolean(formEl.elements.politica.checked),
-    origen: 'Landing Page - Martín Moreno Abogados',
-    portal_referencia: 'martinmorenoabogados.digitalcard.lat',
+    origen: 'Formulario Web - Martín Moreno Abogados',
     fecha_solicitud: new Date().toISOString(),
   };
 }
 
-/**
- * Muestra la pantalla elegante de confirmación con resumen de la solicitud.
- */
 function showSuccessScreen(formEl, payload) {
   const successBox = document.getElementById('form-success');
   const summaryBox = document.getElementById('success-summary');
@@ -339,13 +308,8 @@ function showSuccessScreen(formEl, payload) {
   }
 }
 
-/**
- * Envía un objeto JSON a Google Apps Script usando `method: 'POST'` y `mode: 'no-cors'`
- * para evitar bloqueos CORS desde Vercel o hosting estático.
- */
-async function sendToGoogleAppsScript(payload) {
+async function sendFormToGoogleAppsScript(payload) {
   if (!CONFIG.N8N_WEBHOOK_URL) {
-    console.info('[Demo Mode] Payload JSON listo:', payload);
     await new Promise((resolve) => setTimeout(resolve, CONFIG.DEMO_DELAY_MS));
     return;
   }
@@ -353,19 +317,10 @@ async function sendToGoogleAppsScript(payload) {
   await fetch(CONFIG.N8N_WEBHOOK_URL, {
     method: 'POST',
     mode: 'no-cors',
-    headers: {
-      'Content-Type': 'text/plain;charset=utf-8',
-    },
     body: JSON.stringify(payload),
   });
 }
 
-/**
- * Función principal modular y comentada para enviar el formulario a Google Apps Script.
- * Captura todos los campos en JSON y los envía mediante fetch (POST, mode: 'no-cors').
- *
- * @param {SubmitEvent} event - Evento submit del formulario de consulta.
- */
 async function handleFormSubmit(event) {
   event.preventDefault();
 
@@ -378,22 +333,15 @@ async function handleFormSubmit(event) {
     submitErrorEl.textContent = '';
   }
 
-  // 1. Validar todos los campos requeridos antes de enviar
   if (!validateForm(formEl)) {
     return;
   }
 
-  // 2. Construir el payload JSON (telefono: "57" + 10 dígitos)
   const payload = buildConsultationPayload(formEl);
-
-  // 3. Activar estado visual de carga ("Enviando solicitud...")
   setSubmitLoadingState(submitBtn, true);
 
   try {
-    // 4. Envío HTTP POST (no-cors) en formato JSON hacia Google Apps Script
-    await sendToGoogleAppsScript(payload);
-
-    // 5. Mostrar pantalla elegante de confirmación con opción directa a WhatsApp
+    await sendFormToGoogleAppsScript(payload);
     showSuccessScreen(formEl, payload);
   } catch (error) {
     console.error('Error al enviar la solicitud de consulta:', error);
@@ -411,9 +359,6 @@ async function handleFormSubmit(event) {
    3. INICIALIZACIÓN DE COMPONENTES DE LA INTERFAZ
    ============================================================================ */
 
-/**
- * Selecciona el área legal en el formulario y hace scroll suave hasta `#consulta`.
- */
 function preselectServiceAndScroll(serviceName) {
   const formEl = document.getElementById('consultation-form');
   const successBox = document.getElementById('form-success');
@@ -450,7 +395,6 @@ function initConsultationForm() {
 
   if (!formEl) return;
 
-  // Sincronizar campo condicional "Otro" al cambiar el área legal
   if (serviceSelect) {
     serviceSelect.addEventListener('change', () => {
       syncOtherServiceField(formEl);
@@ -461,7 +405,6 @@ function initConsultationForm() {
     syncOtherServiceField(formEl);
   }
 
-  // Validación en tiempo real al perder foco o corregir errores
   const interactiveFields = formEl.querySelectorAll('input, select, textarea');
   interactiveFields.forEach((field) => {
     const eventType = field.type === 'checkbox' || field.tagName === 'SELECT' ? 'change' : 'blur';
@@ -498,13 +441,10 @@ function initConsultationForm() {
   }
 }
 
-/**
- * Modal informativo de Servicios Jurídicos ("Ver detalles del servicio" +
- * botón "Agendar asesoría en esta área").
- */
 function initServiceDetailsModal() {
   const modal = document.getElementById('service-modal');
   const titleEl = document.getElementById('service-modal-title');
+  const audienceEl = document.getElementById('service-modal-audience');
   const descEl = document.getElementById('service-modal-desc');
   const listEl = document.getElementById('service-modal-list');
   const closeBtn = document.getElementById('close-service-modal');
@@ -522,6 +462,7 @@ function initServiceDetailsModal() {
 
     activeServiceKey = serviceKey;
     if (titleEl) titleEl.textContent = data.title;
+    if (audienceEl) audienceEl.textContent = data.audience;
     if (descEl) descEl.textContent = data.description;
 
     if (listEl) {
@@ -568,9 +509,6 @@ function initServiceDetailsModal() {
   });
 }
 
-/**
- * Pestañas interactivas de la sección "Conócenos" (Quiénes Somos, Misión, Visión).
- */
 function initAboutTabs() {
   const tabButtons = document.querySelectorAll('[data-about-tab]');
   const panels = document.querySelectorAll('.about-panel[role="tabpanel"]');
@@ -596,10 +534,6 @@ function initAboutTabs() {
   });
 }
 
-/**
- * Modal "Consulta tu Proceso y Estado de Cuenta" con campos opcionales,
- * archivo/nota opcional y redirección directa a WhatsApp.
- */
 function initProcessQueryModal() {
   const modal = document.getElementById('process-modal');
   const openTriggers = document.querySelectorAll('.js-open-process-modal');
@@ -673,9 +607,6 @@ function initProcessQueryModal() {
   });
 }
 
-/**
- * Controla el menú móvil y el estado visual del navbar al hacer scroll.
- */
 function initNavbar() {
   const wrapper = document.querySelector('.navbar-wrapper');
   const toggleBtn = document.getElementById('menu-toggle');
@@ -713,9 +644,6 @@ function initNavbar() {
   });
 }
 
-/**
- * Controla la ventana modal de Política de Tratamiento de Datos (Ley 1581).
- */
 function initPolicyModal() {
   const modal = document.getElementById('policy-modal');
   const openBtns = [
@@ -759,9 +687,6 @@ function initPolicyModal() {
   });
 }
 
-/**
- * Animaciones sutiles al entrar en pantalla (IntersectionObserver).
- */
 function initScrollReveal() {
   const revealItems = document.querySelectorAll('.reveal');
   if (!revealItems.length) return;
@@ -786,9 +711,6 @@ function initScrollReveal() {
   revealItems.forEach((el) => observer.observe(el));
 }
 
-/**
- * Sincroniza enlaces de WhatsApp desde CONFIG.WHATSAPP_NUMBER y año en footer.
- */
 function initDynamicLinksAndYear() {
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
@@ -804,67 +726,62 @@ function initDynamicLinksAndYear() {
   });
 }
 
-/**
- * Widget Flotante "Asistente Jurídico Virtual" con flujo guiado en 3 pasos:
- * 1) Saludo y selección rápida de área jurídica
- * 2) Orientación breve (experiencia desde 2013) + captura de Nombre y WhatsApp
- * 3) Registro silencioso en Google Apps Script + botón hacia WhatsApp del Dr. Martín
- */
+/* ============================================================================
+   4. CANAL C: ASISTENTE JURÍDICO IA ILIMITADO (CONECTADO A GEMINI EN APPS SCRIPT)
+   ============================================================================ */
+
 function initLegalAssistant() {
   const toggleBtn = document.getElementById('assistant-toggle-btn');
   const closeBtn = document.getElementById('assistant-close-btn');
   const resetBtn = document.getElementById('assistant-reset-btn');
   const chatWindow = document.getElementById('assistant-window');
   const messagesBox = document.getElementById('assistant-messages');
+  const chatForm = document.getElementById('assistant-chat-form');
+  const chatInput = document.getElementById('assistant-chat-input');
+  const sendBtn = document.getElementById('assistant-send-btn');
 
-  if (!toggleBtn || !chatWindow || !messagesBox) return;
+  if (!toggleBtn || !chatWindow || !messagesBox || !chatForm || !chatInput) return;
 
-  const AREA_GUIDANCE = {
-    'Derecho Administrativo':
-      'Desde 2013 asesoramos a funcionarios públicos, Policía, FF.MM. y ciudadanía en nulidades, reparación directa, tutelas y contratación estatal. Déjanos tus datos para darte una ruta jurídica clara.',
-    'Derecho Disciplinario':
-      'Contamos con amplia trayectoria desde 2013 defendiendo a funcionarios públicos, Policía Nacional y FF.MM. desde la indagación preliminar hasta el fallo. Compártenos tus datos para revisar tu caso.',
-    'Derecho Penal':
-      'Desde 2013 brindamos defensa técnica y representación penal integral para servidores públicos, fuerza pública y ciudadanía en todas las etapas. Indícanos tus datos para orientarte de inmediato.',
-    'Derecho Penal Militar':
-      'Nuestra firma respalda desde 2013 a integrantes de las FF.MM. y Policía Nacional en procesos por actos del servicio y colisiones de competencia. Déjanos tu contacto para atenderte.',
-    'Derecho de Familia':
-      'Desde 2013 acompañamos a familias, funcionarios públicos y miembros de la fuerza pública en divorcios, sucesiones, alimentos y custodia. Compártenos tus datos para agendar tu orientación.',
-    'Otro asunto':
-      'Desde 2013 ofrecemos consultoría jurídica integral a funcionarios públicos, Policía, FF.MM. y ciudadanía en general. Déjanos tus datos para que un especialista evalúe tu caso.',
-  };
+  let conversationHistory = [];
+  let isSending = false;
+
+  const SUGGESTED_QUESTIONS = [
+    '¿Atienden procesos disciplinarios de Policía o FF.MM.?',
+    '¿Cómo funciona una demanda de reparación directa?',
+    'Necesito asesoría en divorcio o custodia',
+  ];
 
   const scrollChatToBottom = () => {
     messagesBox.scrollTop = messagesBox.scrollHeight;
   };
 
-  const appendMessage = (text, sender = 'bot') => {
+  const appendMessage = (text, sender = 'bot', extraClass = '') => {
     const bubble = document.createElement('div');
-    bubble.className = `assistant-msg assistant-msg--${sender}`;
+    bubble.className = `assistant-msg assistant-msg--${sender}${extraClass ? ` ${extraClass}` : ''}`;
     bubble.textContent = text;
     messagesBox.appendChild(bubble);
     scrollChatToBottom();
     return bubble;
   };
 
-  const renderStepOne = () => {
+  const resetChat = () => {
+    conversationHistory = [];
     messagesBox.replaceChildren();
     appendMessage(
-      'Bienvenido a Martín Moreno Abogados. ¿En qué área jurídica necesitas orientación hoy?',
+      'Bienvenido al Asistente Jurídico IA de Martín Moreno Abogados. Puedo orientarte de forma ilimitada sobre Derecho Administrativo, Disciplinario, Penal, Penal Militar y de Familia en Colombia. ¿Cuál es tu consulta?',
       'bot'
     );
 
     const quickGrid = document.createElement('div');
     quickGrid.className = 'assistant-quick-grid';
-
-    Object.keys(AREA_GUIDANCE).forEach((areaName) => {
+    SUGGESTED_QUESTIONS.forEach((qText) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'assistant-quick-btn';
-      btn.textContent = areaName;
+      btn.textContent = qText;
       btn.addEventListener('click', () => {
         quickGrid.remove();
-        renderStepTwo(areaName);
+        sendQuestionToAI(qText);
       });
       quickGrid.appendChild(btn);
     });
@@ -873,134 +790,82 @@ function initLegalAssistant() {
     scrollChatToBottom();
   };
 
-  const renderStepTwo = (selectedArea) => {
-    appendMessage(selectedArea, 'user');
-    appendMessage(AREA_GUIDANCE[selectedArea], 'bot');
+  const sendQuestionToAI = async (questionText) => {
+    const cleanQuestion = questionText.trim();
+    if (!cleanQuestion || isSending) return;
 
-    const form = document.createElement('form');
-    form.className = 'assistant-inline-form';
-    form.noValidate = true;
+    isSending = true;
+    chatInput.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
 
-    const nameLabel = document.createElement('label');
-    nameLabel.setAttribute('for', 'assistant-name');
-    nameLabel.textContent = 'Nombre completo';
+    appendMessage(cleanQuestion, 'user');
+    const typingBubble = appendMessage('Analizando consulta jurídica...', 'bot', 'assistant-msg--typing');
 
-    const nameInput = document.createElement('input');
-    nameInput.type = 'text';
-    nameInput.id = 'assistant-name';
-    nameInput.placeholder = 'Ej. Laura Gómez';
+    try {
+      const response = await fetch(CONFIG.N8N_WEBHOOK_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        body: JSON.stringify({
+          tipo: 'chat_ia',
+          mensaje: cleanQuestion,
+          historial: conversationHistory.slice(-6),
+        }),
+      });
 
-    const phoneLabel = document.createElement('label');
-    phoneLabel.setAttribute('for', 'assistant-phone');
-    phoneLabel.textContent = 'Número de WhatsApp (10 dígitos)';
-
-    const phoneInput = document.createElement('input');
-    phoneInput.type = 'tel';
-    phoneInput.id = 'assistant-phone';
-    phoneInput.inputMode = 'numeric';
-    phoneInput.placeholder = 'Ej. 314 273 4514';
-
-    const errorMsg = document.createElement('div');
-    errorMsg.className = 'assistant-inline-error';
-    errorMsg.hidden = true;
-
-    const submitBtn = document.createElement('button');
-    submitBtn.type = 'submit';
-    submitBtn.className = 'btn btn-gold btn-full';
-    submitBtn.textContent = 'Registrar y continuar';
-
-    form.append(nameLabel, nameInput, phoneLabel, phoneInput, errorMsg, submitBtn);
-    messagesBox.appendChild(form);
-    scrollChatToBottom();
-    nameInput.focus();
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-
-      const fullName = nameInput.value.trim();
-      const digits = extractColombianCellDigits(phoneInput.value);
-
-      if (fullName.length < 3) {
-        errorMsg.textContent = 'Por favor ingresa tu nombre completo.';
-        errorMsg.hidden = false;
-        nameInput.focus();
-        return;
-      }
-
-      if (digits.length !== 10) {
-        errorMsg.textContent = 'Ingresa un número de WhatsApp válido de 10 dígitos.';
-        errorMsg.hidden = false;
-        phoneInput.focus();
-        return;
-      }
-
-      errorMsg.hidden = true;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Registrando...';
-
-      const formattedPhone = `57${digits}`;
-      const assistantPayload = {
-        nombre: fullName,
-        telefono: formattedPhone,
-        email: '',
-        servicio: selectedArea,
-        mensaje: `Consulta iniciada desde Asistente Jurídico Virtual (${selectedArea}).`,
-        acepta_politica_ley_1581: true,
-        origen: 'Asistente Jurídico Virtual - Martín Moreno Abogados',
-        portal_referencia: 'martinmorenoabogados.digitalcard.lat',
-        fecha_solicitud: new Date().toISOString(),
-      };
+      const rawText = await response.text();
+      let replyText = '';
 
       try {
-        await sendToGoogleAppsScript(assistantPayload);
-      } catch (error) {
-        console.error('Error al registrar desde el asistente virtual:', error);
+        const parsed = JSON.parse(rawText);
+        replyText = parsed.reply || parsed.message || '';
+      } catch {
+        replyText = rawText;
       }
 
-      form.remove();
-      renderStepThree(fullName, formattedPhone, selectedArea);
-    });
+      typingBubble.remove();
+
+      if (!replyText) {
+        replyText =
+          'No recibí respuesta del servidor en este instante. Verifica que tu Google Apps Script tenga configurada la API Key de Gemini y publicada su Nueva versión.';
+      }
+
+      appendMessage(replyText, 'bot');
+      conversationHistory.push(
+        { role: 'user', text: cleanQuestion },
+        { role: 'model', text: replyText }
+      );
+    } catch (error) {
+      console.error('Error en Asistente Jurídico IA:', error);
+      typingBubble.remove();
+      appendMessage(
+        'Ocurrió un problema de conexión con el asistente. Puedes intentarlo de nuevo o escribirnos directamente por el botón de WhatsApp.',
+        'bot'
+      );
+    } finally {
+      isSending = false;
+      chatInput.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
+      chatInput.focus();
+    }
   };
 
-  const renderStepThree = (fullName, formattedPhone, selectedArea) => {
-    appendMessage(`${fullName} · +${formattedPhone}`, 'user');
-    appendMessage(
-      `¡Gracias, ${fullName}! Ya registramos tu consulta sobre ${selectedArea}. Puedes hablar ahora mismo con nuestro equipo dando clic abajo:`,
-      'bot'
-    );
-
-    const waMessage =
-      `Hola Dr. Martín, soy ${fullName}. Realicé una consulta en el Asistente Virtual sobre ` +
-      `${selectedArea} y deseo continuar mi asesoría.`;
-    const waLink = document.createElement('a');
-    waLink.className = 'btn-assistant-wa';
-    waLink.href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
-    waLink.target = '_blank';
-    waLink.rel = 'noopener noreferrer';
-    waLink.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-      '<path d="M12 21a9 9 0 1 0-7.605-4.18L3 21l4.324-1.352A8.96 8.96 0 0 0 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.4.5c-.1.1-.2.3-.1.5.3.6.9 1.3 1.5 1.7.7.5 1.3.7 1.6.8.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.6 0 .7-.4 1.4-1.1 1.7-.6.3-1.4.3-2.5-.1-1.3-.4-2.8-1.4-4-2.8-1.2-1.4-1.8-2.7-1.9-3.9-.1-.9.3-1.5.8-1.7Z" fill="currentColor"/>' +
-      '</svg>' +
-      '<span>Continuar por WhatsApp con el Dr. Martín</span>';
-
-    const restartBtn = document.createElement('button');
-    restartBtn.type = 'button';
-    restartBtn.className = 'assistant-restart-link';
-    restartBtn.textContent = 'Realizar otra consulta';
-    restartBtn.addEventListener('click', renderStepOne);
-
-    messagesBox.append(waLink, restartBtn);
-    scrollChatToBottom();
-  };
+  chatForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const text = chatInput.value;
+    chatInput.value = '';
+    const existingSuggestions = messagesBox.querySelector('.assistant-quick-grid');
+    if (existingSuggestions) existingSuggestions.remove();
+    sendQuestionToAI(text);
+  });
 
   const openChat = () => {
     chatWindow.hidden = false;
     toggleBtn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('assistant-is-open');
     if (!messagesBox.childElementCount) {
-      renderStepOne();
+      resetChat();
     }
+    setTimeout(() => chatInput.focus(), 80);
   };
 
   const closeChat = () => {
@@ -1018,7 +883,7 @@ function initLegalAssistant() {
   });
 
   closeBtn?.addEventListener('click', closeChat);
-  resetBtn?.addEventListener('click', renderStepOne);
+  resetBtn?.addEventListener('click', resetChat);
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !chatWindow.hidden) {
@@ -1026,11 +891,9 @@ function initLegalAssistant() {
     }
   });
 
-  // Inicializar primer mensaje listo para cuando se abra
-  renderStepOne();
+  resetChat();
 }
 
-/* Arranque seguro cuando el DOM esté listo */
 document.addEventListener('DOMContentLoaded', () => {
   initDynamicLinksAndYear();
   initNavbar();
