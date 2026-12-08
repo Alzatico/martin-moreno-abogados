@@ -74,7 +74,7 @@ function initNavigation() {
     menu.classList.toggle("is-open", isOpen);
   });
 
-  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  menu.querySelectorAll("a, button").forEach((item) => item.addEventListener("click", closeMenu));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
   });
@@ -214,6 +214,167 @@ function initConsultationForm() {
   });
 }
 
+function initProcessModal() {
+  const modal = document.getElementById("process-modal");
+  const dialog = modal?.querySelector(".process-dialog");
+  const openButtons = document.querySelectorAll("[data-open-process]");
+  const closeButton = document.getElementById("process-close");
+  const form = document.getElementById("process-form");
+  const nameInput = document.getElementById("process-name");
+  const identificationInput = document.getElementById("process-identification");
+  const queryInput = document.getElementById("process-query");
+  const statusBox = document.getElementById("process-status");
+  const submitButton = document.getElementById("process-submit");
+  const menuToggle = document.getElementById("menu-toggle");
+
+  if (
+    !modal || !dialog || !openButtons.length || !closeButton || !form ||
+    !nameInput || !identificationInput || !queryInput || !statusBox || !submitButton
+  ) return;
+
+  let returnFocus = null;
+  const fields = [
+    { input: nameInput, error: document.getElementById("process-name-error"), message: "Escribe tu nombre completo." },
+    { input: identificationInput, error: document.getElementById("process-identification-error"), message: "Escribe tu número de cédula o radicado." },
+    { input: queryInput, error: document.getElementById("process-query-error"), message: "Indica qué deseas consultar." },
+  ];
+
+  const setStatus = (message, type, whatsappUrl) => {
+    statusBox.replaceChildren();
+    statusBox.className = `process-status status-${type}`;
+    statusBox.hidden = false;
+    statusBox.appendChild(document.createTextNode(message));
+    if (whatsappUrl) {
+      statusBox.appendChild(document.createElement("br"));
+      const link = document.createElement("a");
+      link.href = whatsappUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Abrir WhatsApp con la consulta";
+      statusBox.appendChild(link);
+    }
+  };
+
+  const openModal = (event) => {
+    returnFocus = event.currentTarget;
+    modal.hidden = false;
+    document.body.classList.add("process-modal-open");
+    window.setTimeout(() => nameInput.focus(), 30);
+  };
+
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("process-modal-open");
+    const focusTarget =
+      returnFocus?.closest(".nav-menu") && window.matchMedia("(max-width: 680px)").matches
+        ? menuToggle
+        : returnFocus;
+    focusTarget?.focus();
+  };
+
+  openButtons.forEach((button) => button.addEventListener("click", openModal));
+  closeButton.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (modal.hidden) return;
+    if (event.key === "Escape") {
+      closeModal();
+      return;
+    }
+    if (event.key === "Tab") {
+      const focusable = Array.from(
+        dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href]')
+      ).filter((element) => !element.closest("[hidden]"));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  fields.forEach(({ input, error }) => {
+    input.addEventListener("input", () => {
+      if (!input.value.trim()) return;
+      input.classList.remove("input-invalid");
+      input.removeAttribute("aria-invalid");
+      if (error) error.textContent = "";
+    });
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    statusBox.hidden = true;
+    fields.forEach(({ input, error }) => {
+      input.classList.remove("input-invalid");
+      input.removeAttribute("aria-invalid");
+      if (error) error.textContent = "";
+    });
+
+    const values = {
+      nombre: nameInput.value.trim(),
+      identificacion: identificationInput.value.trim(),
+      consulta: queryInput.value.trim(),
+    };
+    const firstInvalid = fields.find(({ input }) => !input.value.trim());
+    if (firstInvalid) {
+      firstInvalid.input.classList.add("input-invalid");
+      firstInvalid.input.setAttribute("aria-invalid", "true");
+      if (firstInvalid.error) firstInvalid.error.textContent = firstInvalid.message;
+      firstInvalid.input.focus();
+      return;
+    }
+
+    const payload = {
+      tipo: "consulta_proceso",
+      nombre: values.nombre,
+      identificacion: values.identificacion,
+      consulta: values.consulta,
+    };
+    const whatsappText = [
+      "Hola, deseo consultar el estado de mi proceso.",
+      "",
+      `Nombre: ${values.nombre}`,
+      `Cédula/Radicado: ${values.identificacion}`,
+      `Consulta: ${values.consulta}`,
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/573142734514?text=${encodeURIComponent(whatsappText)}`;
+    const whatsappWindow = window.open(whatsappUrl, "_blank");
+    if (whatsappWindow) whatsappWindow.opener = null;
+
+    setStatus("Registrando tu consulta y preparando el contacto por WhatsApp…", "warning");
+    submitButton.disabled = true;
+    try {
+      const data = await postToAppsScript(payload);
+      form.reset();
+      const confirmation = data.message || "Tu consulta quedó registrada.";
+      setStatus(
+        whatsappWindow
+          ? `${confirmation} WhatsApp se abrió con el mensaje listo; revísalo y pulsa Enviar para contactar al asesor.`
+          : `${confirmation} WhatsApp no se abrió automáticamente; continúa desde el enlace.`,
+        "success",
+        whatsappWindow ? null : whatsappUrl
+      );
+    } catch (error) {
+      console.error("No se pudo registrar la consulta de proceso en Apps Script:", error);
+      setStatus(
+        `No se pudo registrar la consulta automáticamente: ${error.message} WhatsApp puede seguir abierto con el mensaje listo para enviar.`,
+        "warning",
+        whatsappWindow ? null : whatsappUrl
+      );
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
+
 function initLegalAssistant() {
   const toggleButton = document.getElementById("assistant-toggle");
   const closeButton = document.getElementById("assistant-close");
@@ -227,9 +388,9 @@ function initLegalAssistant() {
 
   let isSending = false;
   const suggestedQuestions = [
-    "¿Atienden procesos disciplinarios de Policía o FF. MM.?",
-    "¿Qué servicios prestan en Derecho Policivo o Civil?",
-    "Necesito orientación en un asunto laboral o de familia.",
+    "¿Qué asuntos atienden en Derecho Administrativo?",
+    "¿A quiénes asesoran en Derecho Disciplinario?",
+    "¿Qué servicios ofrecen en Derecho Penal Militar?",
   ];
 
   const appendMessage = (text, type = "assistant") => {
@@ -244,7 +405,7 @@ function initLegalAssistant() {
   const showWelcome = () => {
     messages.replaceChildren();
     appendMessage(
-      "Hola, soy el Asistente Jurídico IA de Martín Moreno Abogados. Puedo ofrecer orientación general sobre Derecho Administrativo, Disciplinario, Policivo, Penal, Penal Militar, Civil, de Familia y Laboral en Colombia. ¿Cuál es tu consulta?"
+      "Hola, soy el Asistente Jurídico IA de Martín Moreno Abogados. Puedo ofrecer orientación general sobre las cinco áreas de la firma: Derecho Administrativo, Disciplinario, Penal, Penal Militar y de Familia en Colombia. ¿Cuál es tu consulta?"
     );
     const suggestions = document.createElement("div");
     suggestions.className = "suggestion-list";
@@ -342,5 +503,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initScrollEffects();
   initConsultationForm();
+  initProcessModal();
   initLegalAssistant();
 });
