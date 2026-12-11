@@ -74,7 +74,8 @@
               <a class="button button-gold" href="#contacto">Agendar consulta <span aria-hidden="true">↗</span></a>
               <a
                 class="button button-outline"
-                href="https://wa.me/573142734514"
+                href="https://wa.me/573142734514?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Mart%C3%ADn%20Moreno%20Abogados.%20Quisiera%20recibir%20asesor%C3%ADa%20jur%C3%ADdica%20y%20conocer%20c%C3%B3mo%20funciona%20el%20acompa%C3%B1amiento%20en%20mi%20caso."
+                data-general-whatsapp
                 target="_blank"
                 rel="noopener noreferrer"
               >Hablar por WhatsApp</a>
@@ -239,7 +240,7 @@
             <p class="contact-lead">Cuéntanos brevemente tu situación. Revisaremos tu solicitud y nos pondremos en contacto contigo.</p>
             <div class="contact-details">
               <div class="contact-detail"><span class="detail-symbol" aria-hidden="true">⌖</span><div><small>Sede principal</small><p>Calle 12 A No 71 B 40 - Nueva Alsacia,<br />Bogotá D.C., Colombia</p></div></div>
-              <div class="contact-detail"><span class="detail-symbol" aria-hidden="true">↗</span><div><small>Móvil / WhatsApp</small><a href="tel:+573142734514">+57 314 273 4514</a></div></div>
+              <div class="contact-detail"><span class="detail-symbol" aria-hidden="true">↗</span><div><small>Móvil / WhatsApp</small><a href="https://wa.me/573142734514?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Mart%C3%ADn%20Moreno%20Abogados.%20Quisiera%20recibir%20asesor%C3%ADa%20jur%C3%ADdica%20y%20conocer%20c%C3%B3mo%20funciona%20el%20acompa%C3%B1amiento%20en%20mi%20caso." data-general-whatsapp target="_blank" rel="noopener noreferrer">+57 314 273 4514</a></div></div>
               <div class="contact-detail"><span class="detail-symbol" aria-hidden="true">☎</span><div><small>Teléfono fijo</small><a href="tel:+576014756716">(601) 475 6716</a></div></div>
               <div class="contact-detail"><span class="detail-symbol" aria-hidden="true">✉</span><div><small>Correo electrónico</small><a href="mailto:sanjoalzate128@gmail.com">sanjoalzate128@gmail.com</a></div></div>
             </div>
@@ -284,12 +285,17 @@
                   <option>Derecho Penal</option>
                   <option>Derecho Penal Militar</option>
                   <option>Derecho de Familia</option>
+                  <option value="Otro">Otro</option>
                 </select>
                 <small class="field-error" id="error-servicio"></small>
               </div>
+              <div class="field" id="servicio-otro-field" hidden>
+                <label for="servicio-otro">Especifica el área legal</label>
+                <input id="servicio-otro" name="servicioOtro" type="text" maxlength="120" placeholder="¿Cuál área legal requiere?" />
+              </div>
               <div class="field">
-                <label for="mensaje">Descripción breve del caso <span>*</span></label>
-                <textarea id="mensaje" name="mensaje" rows="4" minlength="8" maxlength="2000" placeholder="Cuéntanos lo esencial para poder orientarte..." required></textarea>
+                <label for="mensaje">Breve descripción del caso <span class="optional-label">(opcional)</span></label>
+                <textarea id="mensaje" name="mensaje" rows="4" maxlength="2000" placeholder="Cuéntanos lo esencial para poder orientarte..."></textarea>
                 <small class="field-error" id="error-mensaje"></small>
               </div>
               <label class="consent" for="autorizacion">
@@ -301,6 +307,7 @@
               <button class="button button-gold form-submit" id="submit-btn" type="submit">
                 <span class="button-label">Enviar solicitud</span><span class="button-spinner" aria-hidden="true"></span>
               </button>
+              <p class="compliance-note">Al continuar, autorizas el tratamiento de tus datos personales conforme a la Ley 1581 de 2012 por parte de Martín Moreno Abogados.</p>
               <p class="form-footnote">La información enviada se tratará de forma confidencial. El envío no crea por sí mismo una relación abogado-cliente.</p>
             </form>
           </div>
@@ -337,16 +344,51 @@
           </span>
           <p class="eyebrow eyebrow-dark">Atención de procesos</p>
           <h2 id="process-title">Consulta el Estado de tu Proceso</h2>
-          <p id="process-subtitle">Un asesor jurídico verificará tu expediente de inmediato.</p>
+          <p id="process-subtitle">Ingresa tu número de cédula para consultar el estado de tu proceso.</p>
         </div>
-        <form class="process-form" id="process-form" novalidate>
+        <form class="process-lookup-form" id="process-lookup-form" novalidate>
+          <div class="process-field">
+            <label for="process-cedula">Número de cédula</label>
+            <input id="process-cedula" name="cedula" type="text" inputmode="numeric" autocomplete="off" maxlength="20" required />
+            <small class="process-field-error" id="process-cedula-error"></small>
+          </div>
+          <div class="process-field">
+            <label for="process-access-code">PIN de acceso (4 dígitos asignados por el despacho)</label>
+            <input id="process-access-code" name="codigoAcceso" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required />
+            <small class="process-field-error" id="process-access-code-error"></small>
+          </div>
+          <button class="button button-gold process-submit" id="process-lookup-submit" type="submit">Consultar Estado</button>
+        </form>
+        <div class="process-status" id="process-status" role="status" aria-live="polite" hidden></div>
+        <section class="process-result" id="process-result" aria-live="polite" hidden>
+          <div class="process-result-heading">
+            <span class="process-result-kicker">Resumen de tu expediente</span>
+            <span class="payment-status" id="process-payment-status"></span>
+          </div>
+          <dl class="process-result-grid">
+            <div><dt>Nombre del cliente</dt><dd id="process-result-name"></dd></div>
+            <div><dt>Radicado</dt><dd id="process-result-radicado"></dd></div>
+            <div><dt>Área legal</dt><dd id="process-result-area"></dd></div>
+            <div class="process-result-wide"><dt>Última actuación</dt><dd id="process-result-action"></dd></div>
+          </dl>
+          <div class="process-finances">
+            <div><span>Honorarios</span><strong id="process-result-fees"></strong></div>
+            <div><span>Abonos</span><strong id="process-result-payments"></strong></div>
+            <div><span>Saldo pendiente</span><strong id="process-result-balance"></strong></div>
+          </div>
+          <a class="button button-whatsapp process-whatsapp" id="process-result-whatsapp" href="https://wa.me/573142734514" target="_blank" rel="noopener noreferrer">Consultar dudas por WhatsApp</a>
+        </section>
+        <section class="process-not-found" id="process-not-found" hidden>
+          <p>No encontramos procesos activos asociados a esa cédula. Si deseas, déjanos tus datos y un asesor te atenderá por WhatsApp.</p>
+        </section>
+        <form class="process-form" id="process-form" novalidate hidden>
           <div class="process-field">
             <label for="process-name">Nombre completo</label>
             <input id="process-name" name="nombre" type="text" autocomplete="name" required />
             <small class="process-field-error" id="process-name-error"></small>
           </div>
           <div class="process-field">
-            <label for="process-identification">Número de cédula o radicado del proceso</label>
+            <label for="process-identification">Cédula o radicado del proceso</label>
             <input id="process-identification" name="identificacion" type="text" autocomplete="off" required />
             <small class="process-field-error" id="process-identification-error"></small>
           </div>
@@ -355,15 +397,34 @@
             <textarea id="process-query" name="consulta" rows="3" maxlength="800" required></textarea>
             <small class="process-field-error" id="process-query-error"></small>
           </div>
-          <div class="process-status" id="process-status" role="status" aria-live="polite" hidden></div>
-          <button class="button button-gold process-submit" id="process-submit" type="submit">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M17 9.5a7 7 0 0 1-10.3 6.2L3 17l1.2-4.1A7 7 0 1 1 17 9.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-              <path d="m7.3 7.3 1 2 1.7 1.7 1.8.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
-            Consultar por WhatsApp
-          </button>
+          <button class="button button-gold process-submit" id="process-submit" type="submit">Consultar por WhatsApp</button>
         </form>
+        <p class="compliance-note process-compliance-note">Al continuar, autorizas el tratamiento de tus datos personales conforme a la Ley 1581 de 2012 por parte de Martín Moreno Abogados.</p>
+      </section>
+    </div>
+
+    <div class="process-modal privacy-modal" id="privacy-modal" hidden>
+      <section class="process-dialog privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-describedby="privacy-intro">
+        <button class="process-close" id="privacy-close" type="button" aria-label="Cerrar política de tratamiento de datos">×</button>
+        <div class="process-heading">
+          <span class="process-icon" aria-hidden="true">§</span>
+          <p class="eyebrow eyebrow-dark">Privacidad y protección de datos</p>
+          <h2 id="privacy-title">Política de Tratamiento de Datos</h2>
+          <p id="privacy-intro">Información sobre el uso de datos personales por Martín Moreno Abogados.</p>
+        </div>
+        <div class="privacy-policy-copy">
+          <h3>Responsable y contacto</h3>
+          <p>Martín Moreno Abogados, con atención en Bogotá D.C., es responsable del tratamiento de los datos personales recopilados a través de este sitio. Para consultas o solicitudes sobre tus datos, escribe a <a href="mailto:sanjoalzate128@gmail.com">sanjoalzate128@gmail.com</a>.</p>
+          <h3>Finalidades</h3>
+          <p>Usamos los datos para responder solicitudes de contacto, coordinar consultas, prestar y administrar servicios jurídicos cuando corresponda, verificar solicitudes de consulta de procesos y atender obligaciones legales o contractuales relacionadas. Solo solicitamos la información necesaria para cada gestión.</p>
+          <h3>Derechos del titular</h3>
+          <p>Puedes solicitar acceso, actualización, rectificación o supresión de tus datos, presentar consultas o reclamos y solicitar la revocatoria de la autorización cuando sea procedente, mediante el correo indicado. Las solicitudes se atenderán conforme a la Ley 1581 de 2012 y sus normas reglamentarias.</p>
+          <h3>Autorización y seguridad</h3>
+          <p>Al enviar formularios o continuar con una consulta, autorizas el tratamiento de los datos suministrados para las finalidades informadas. Aplicamos medidas razonables para protegerlos y limitamos su acceso a quienes los requieren para la gestión. No compartas contraseñas, datos financieros de tarjetas ni documentos o información sensible que no sean necesarios.</p>
+          <h3>Conservación y terceros</h3>
+          <p>Los datos se conservan durante el tiempo necesario para atender las finalidades descritas y cumplir obligaciones legales. Algunos proveedores tecnológicos pueden procesar información para operar los servicios del sitio, bajo las condiciones aplicables de protección de datos. No vendemos datos personales.</p>
+          <p class="privacy-policy-note">Este aviso resume las prácticas de privacidad del sitio y no reemplaza la política integral ni los avisos específicos que puedan aplicar a una relación profesional o contractual.</p>
+        </div>
       </section>
     </div>
 
@@ -388,14 +449,18 @@
       </div>
       <div class="container footer-bottom">
         <span>© <span id="current-year"></span> Martín Moreno Abogados. Todos los derechos reservados.</span>
-        <span>La información de este sitio es general y no constituye asesoría jurídica definitiva.</span>
+        <span class="footer-legal-links">
+          <a href="#politica-datos" id="privacy-open">Política de Tratamiento de Datos</a>
+          <span>La información de este sitio es general y no constituye asesoría jurídica definitiva.</span>
+        </span>
       </div>
     </footer>
 
     <div class="floating-actions">
       <a
         class="whatsapp-float"
-        href="https://wa.me/573142734514"
+        href="https://wa.me/573142734514?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Mart%C3%ADn%20Moreno%20Abogados.%20Quisiera%20recibir%20asesor%C3%ADa%20jur%C3%ADdica%20y%20conocer%20c%C3%B3mo%20funciona%20el%20acompa%C3%B1amiento%20en%20mi%20caso."
+        data-general-whatsapp
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar a Martín Moreno Abogados por WhatsApp"
